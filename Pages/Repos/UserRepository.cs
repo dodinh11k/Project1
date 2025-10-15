@@ -73,6 +73,11 @@ namespace WebApplication2.Pages.Repos
                 userInDb.Email = user.Email;
                 userInDb.Role = user.Role;
                 userInDb.Avatar = user.Avatar;
+                // Only update password if provided (already hashed by caller)
+                if (!string.IsNullOrEmpty(user.Password))
+                {
+                    userInDb.Password = user.Password;
+                }
                 await _context.SaveChangesAsync();
             }
         }
@@ -112,6 +117,7 @@ namespace WebApplication2.Pages.Repos
         }
         public User? GetUser(string username, string password)
         {
+            // 'password' is expected to be a hashed value at this point
             return _context.Users.FirstOrDefault(u => u.Username == username && u.Password == password);
         }
         public async Task SaveAsync()
@@ -123,6 +129,11 @@ namespace WebApplication2.Pages.Repos
         {
             var user = _context.Users.FirstOrDefault(u => u.Username == username);
             return user?.Avatar;
+        }
+
+        public async Task<User?> GetUserByEmailAsync(string email)
+        {
+            return await _context.Users.FirstOrDefaultAsync(u => u.Email == email);
         }
  
         // public SafeUserProfileViewModel? GetSafeUserProfile(int userId)

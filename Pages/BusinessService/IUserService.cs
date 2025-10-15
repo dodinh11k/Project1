@@ -26,5 +26,10 @@ namespace WebApplication2.Pages.BusinessService
         // Dashboard
         Task<int> GetTotalUsersAsync();
         Task<List<User>> GetRecentUsersAsync(int count);
+
+        // Password Reset
+        Task<bool> RequestPasswordResetAsync(string email);
+        Task<bool> ResetPasswordAsync(string token, string newPassword);
+        Task<User?> GetUserByEmailAsync(string email);
     }
 }

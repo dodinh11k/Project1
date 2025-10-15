@@ -18,11 +18,14 @@ builder.Services.AddScoped<IMessageService, MessageService>();
 builder.Services.AddScoped<IChatRepository, ChatRepository>();
 builder.Services.AddScoped<IChatService, ChatService>();
 builder.Services.AddScoped<IDashboardService, DashboardService>();
+builder.Services.AddScoped<IEmailService, EmailService>();
+builder.Services.AddScoped<ITokenService, TokenService>();
 builder.Services.AddSignalR();
 builder.Services.AddSignalR(o => o.EnableDetailedErrors = true);
  
 // Đăng ký Razor Pages
 builder.Services.AddRazorPages();
+builder.Services.AddSession();
 builder.Services.AddAuthentication("MyCookieAuth")
     .AddCookie("MyCookieAuth", options =>
     {
@@ -64,6 +67,7 @@ app.UseRouting();
  
 app.UseCors("CorsPolicy");         // Nếu có CORS, thì đặt trước Auth
  
+app.UseSession();                 // Đặt TRƯỚC Authentication
 app.UseAuthentication();           // Đặt TRƯỚC Authorization
 app.UseAuthorization();
  

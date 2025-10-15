@@ -22,6 +22,9 @@ namespace WebApplication2.Pages.Repos
         Task SaveAsync();
         User? GetUser(string username, string password);
         string? GetAvatar(string username);
+
+        // Password Reset
+        Task<User?> GetUserByEmailAsync(string email);
  
  
  

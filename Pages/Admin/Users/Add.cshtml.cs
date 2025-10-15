@@ -4,6 +4,8 @@ using System;
 using System.Linq;
 using WebApplication2.Models;
 using WebApplication2.Data;
+using System.Security.Cryptography;
+using System.Text;
  
  
 namespace WebApplication2.Pages.Admin.Users
@@ -45,6 +47,12 @@ namespace WebApplication2.Pages.Admin.Users
  
             // Thêm thông tin tài khoản
             User.Createdat = DateTime.Now;
+            if (!string.IsNullOrEmpty(User.Password))
+            {
+                using var sha256 = SHA256.Create();
+                var hashedBytes = sha256.ComputeHash(Encoding.UTF8.GetBytes(User.Password));
+                User.Password = Convert.ToBase64String(hashedBytes);
+            }
             _context.Users.Add(User);
             _context.SaveChanges();
  

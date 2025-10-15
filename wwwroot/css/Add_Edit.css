@@ -128,8 +128,8 @@
     color: #333;
 }
  
-.form-control,
-.form-select {
+.add-edit-container .form-control,
+.add-edit-container .form-select {
     width: 100%;
     padding: 12px 14px;
     border-radius: 24px;
@@ -139,8 +139,8 @@
     transition: all 0.2s ease;
 }
  
-.form-control:focus,
-.form-select:focus {
+.add-edit-container .form-control:focus,
+.add-edit-container .form-select:focus {
     outline: none;
     border-color: #2575fc;
     background: #fff;
@@ -173,7 +173,7 @@
 }
  
  
-.form-select {
+.add-edit-container .form-select {
     width: 100%;
     border-radius: 24px;
     border: 2px solid #ccc;
@@ -188,14 +188,14 @@
     cursor: pointer;
 }
  
-.form-select:focus {
+.add-edit-container .form-select:focus {
     outline: none;
     border-color: #2575fc;
     background: #fff;
     box-shadow: 0 0 0 3px rgba(37, 117, 252, 0.15);
 }
  
-.form-select option {
+.add-edit-container .form-select option {
     color: #222;
     background: #fff;
     font-size: 15px;

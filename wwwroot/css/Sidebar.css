@@ -41,6 +41,8 @@
     overflow-y: auto;
     z-index: 1030;
 }
+
+
  
 .sidebar-user {
     background: linear-gradient(135deg, #6a11cb, #2575fc);

@@ -7,17 +7,17 @@
 }
  
  
-<div class="container mt-4">
+<div class="plants-container">
     @if (TempData["Message"] != null)
     {
         <div class="popup-message alert alert-success" id="popupMessage">
             @TempData["Message"]
         </div>
     }
-    <h2 class="mb-4">🌱 Quản lý cây trồng</h2>
+    <h2 class="plants-title">🌱 Quản lý cây trồng</h2>
  
     <!-- Filter -->
-    <form id="filterForm" class="row g-3 mb-4">
+    <form id="filterForm" class="row g-3 mb-4 search-form">
         <div class="col-md-3">
             <label class="form-label">Tên cây</label>
             <input type="text" name="Name" id="txtName" class="form-control" placeholder="Nhập tên cây..." />
@@ -43,7 +43,7 @@
                     <i class="fa-solid fa-calendar"></i>
                 </span>
             </div> *@
-            <input type="date" id="fromDatePicker" name="FromDate" id="fromDate" class="form-control" />
+            <input type="date" name="FromDate" id="fromDate" class="form-control" />
         </div>
  
         <div class="col-md-2">
@@ -72,7 +72,8 @@
     </div>
  
     <!-- Table -->
-    <table class="table table-hover table-bordered align-middle">
+    <div class="table-responsive">
+    <table class="table plants-table table-bordered table-hover align-middle">
         <thead class="table-light">
             <tr>
                 <th>
@@ -123,10 +124,13 @@
             @await Html.PartialAsync("_PlantsTable", Model.Plants)
         </tbody>
     </table>
+    </div>
 </div>
  
  
  
+@section Scripts
+{
 <script>
     document.addEventListener('DOMContentLoaded', function () {
  
@@ -135,30 +139,25 @@
             if (popup) popup.remove();
         }, 5000); // 5 giây
  
- 
-        new tempusDominus.TempusDominus(document.getElementById('fromDatePicker'), {
-            display: {
-                components: {
-                    calendar: true,
-                    year: true,
-                    month: true,
-                    date: true,
-                    hours: false,
-                    minutes: false,
-                    seconds: false
-                }
-            },
-            localization: {
-                format: "dd/MM/yyyy"
-            }
-        });
+        // If Tempus Dominus is present and used, initialize safely. Otherwise skip.
+        if (window.tempusDominus && document.getElementById('fromDatePicker')) {
+            try {
+                new tempusDominus.TempusDominus(document.getElementById('fromDatePicker'), {
+                    display: { components: { calendar: true, year: true, month: true, date: true, hours: false, minutes: false, seconds: false } },
+                    localization: { format: "dd/MM/yyyy" }
+                });
+            } catch (e) { console.warn('TempusDominus init skipped:', e); }
+        }
     });
  
     $(document).ready(function () {
+
+        const filterUrl = '@Url.Page("/Admin/Plants/Plants", null, new { handler = "Filter" })';
  
         // --- Lọc ---
         $("#btnFilter").click(function (e) {
             e.preventDefault();
+            console.log('Filter clicked');
  
             var name = $("#txtName").val();
             var regionId = $("#ddlRegion").val();
@@ -166,7 +165,7 @@
             var toDate = $("#toDate").val();
  
             $.ajax({
-                url: "?handler=Filter",   // Razor Pages handler
+                url: filterUrl,   // Razor Pages handler
                 type: "GET",
                 data: {
                     Name: name,
@@ -196,7 +195,7 @@
             $("#filterForm")[0].reset();
  
             $.ajax({
-                url: "?handler=Filter",
+                url: filterUrl,
                 type: "GET",
                 success: function (result) {
                     $("#plantsTableBody").html(result);
@@ -211,150 +210,13 @@
  
  
 </script>
+}
  
  
  
  
  
 <style>
-    /* Container */
-    .plants-container {
-        max-width: 1700px;
-        margin: 52px auto 20px 100px;
-        background: #fff;
-        border-radius: 24px;
-        box-shadow: 0 6px 28px rgba(123, 97, 255, 0.18);
-        padding: 40px 34px;
-        border: 1px solid #f1e9ff;
-    }
- 
-    /* Title */
-    .plants-title {
-        text-align: center;
-        font-weight: 700;
-        color: #3f3d56;
-        margin-bottom: 32px;
-        font-size: 1.6rem;
-    }
- 
-    /* Table wrapper */
-    .plants-table {
-        border-radius: 16px;
-        overflow: hidden;
-    }
- 
-    .plants-table th {
-        background: #f8f6ff !important;
-        color: #5a3fd0;
-        font-weight: 600;
-        text-align: center;
-    }
- 
-    .plants-table td {
-        vertical-align: middle !important;
-        background: #fff;
-    }
- 
-    /* Action buttons */
-    .plants-actions .btn {
-        margin-right: 6px;
-        margin-bottom: 5px;
-        min-width: 80px;
-        border-radius: 10px;
-        transition: all 0.25s ease-in-out;
-    }
- 
-    .btn-outline-primary {
-        border-color: #7b61ff;
-        color: #7b61ff;
-    }
- 
-    .btn-outline-primary:hover {
-        background-color: #7b61ff;
-        color: #fff;
-    }
- 
-    .btn-outline-danger {
-        border-color: #d46a6a;
-        color: #d46a6a;
-    }
- 
-    .btn-outline-danger:hover {
-        background-color: #d46a6a;
-        color: #fff;
-    }
- 
-    .btn-success {
-        background: #7b61ff;
-        border-color: #7b61ff;
-        color: #fff;
-        border-radius: 10px;
-    }
- 
-    .btn-success:hover {
-        background: #5f47d6;
-        border-color: #5f47d6;
-    }
- 
-    /* Search */
-    .search-form {
-        margin-bottom: 28px;
-        display: flex;
-        gap: 14px;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: center;
-    }
- 
-    .search-form input[type="text"] {
-        min-width: 320px;
-        border-radius: 10px;
-        border: 1px solid #e0d6ff;
-        padding: 10px 16px;
-        font-size: 1.07rem;
-        outline: none;
-        transition: border-color 0.15s, box-shadow 0.15s;
-    }
- 
-    .search-form input[type="text"]:focus {
-        border-color: #7b61ff;
-        box-shadow: 0 0 0 3px rgba(123, 97, 255, 0.25);
-    }
- 
-    .search-form button {
-        border-radius: 10px;
-        font-size: 1.07rem;
-        padding: 8px 22px;
-    }
- 
-    .popup-message {
-        position: fixed;
-        top: 20px;
-        right: 20px;
-        z-index: 9999;
-        padding: 12px 20px;
-        border-radius: 10px;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-        background-color: #d4edda;
-        color: #155724;
-        border: 1px solid #c3e6cb;
-        animation: fadeIn 0.5s ease, fadeOut 0.5s ease 4.5s forwards;
-    }
- 
-    /* Responsive */
-    @@media (max-width: 768px) {
-        .plants-container {
-            padding: 20px 12px;
-        }
- 
-        .plants-table th,
-        .plants-table td {
-            font-size: 0.95rem;
-        }
- 
-        .plants-title {
-            font-size: 1.25rem;
-        }
-    }
+    /* Trang Plants chỉ giữ lại phần cần riêng nếu có */
 </style>
  

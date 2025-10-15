@@ -1,0 +1,115 @@
+/* Shared admin list styles */
+
+/* Unified search input styling for admin lists (Plants, Users, ...) */
+.search-form input[type="text"] {
+    min-width: 250px;
+    border-radius: 10px;
+    border: 1px solid #e0d6ff;
+    padding: 10px 16px;
+    font-size: 1.07rem;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.search-form input[type="text"]:focus {
+    border-color: #7b61ff;
+    box-shadow: 0 0 0 3px rgba(123, 97, 255, 0.25);
+}
+
+/* Normalize selects and date inputs for filters */
+.search-form .form-select,
+.search-form input[type="date"] {
+    border-radius: 10px;
+    border: 1px solid #e0d6ff;
+    padding: 10px 14px;
+    height: auto;
+}
+.search-form .form-select:focus,
+.search-form input[type="date"]:focus {
+    border-color: #7b61ff;
+    box-shadow: 0 0 0 3px rgba(123, 97, 255, 0.25);
+}
+
+/* Common containers and titles for admin list pages */
+.users-container,
+.plants-container {
+    max-width: 1700px;
+    margin: 52px auto 20px 100px;
+    background: #fff;
+    border-radius: 24px;
+    box-shadow: 0 6px 28px rgba(123, 97, 255, 0.18);
+    padding: 40px 34px;
+    border: 1px solid #f1e9ff;
+}
+
+.users-title,
+.plants-title {
+    text-align: center;
+    font-weight: 700;
+    color: #3f3d56;
+    margin-bottom: 32px;
+    font-size: 1.6rem;
+}
+
+.table-responsive {
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+/* Common table colors */
+.users-table th,
+.plants-table th {
+    background: #f8f6ff !important;
+    color: #5a3fd0;
+    font-weight: 600;
+    text-align: center;
+}
+
+.users-table td,
+.plants-table td {
+    vertical-align: middle !important;
+    background: #fff;
+}
+
+/* Buttons */
+.btn-outline-primary { border-color: #7b61ff; color: #7b61ff; }
+.btn-outline-primary:hover { background-color: #7b61ff; color: #fff; }
+.btn-outline-danger { border-color: #d46a6a; color: #d46a6a; }
+.btn-outline-danger:hover { background-color: #d46a6a; color: #fff; }
+.btn-success { background: #7b61ff; border-color: #7b61ff; color: #fff; border-radius: 10px; }
+.btn-success:hover { background: #5f47d6; border-color: #5f47d6; }
+
+/* Popup message */
+.popup-message {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+    padding: 12px 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+    animation: fadeIn 0.5s ease, fadeOut 0.5s ease 4.5s forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateX(50px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeOut {
+    to { opacity: 0; transform: translateX(50px); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .users-container,
+    .plants-container { padding: 20px 12px; }
+    .users-table th, .users-table td,
+    .plants-table th, .plants-table td { font-size: 0.95rem; }
+    .users-title, .plants-title { font-size: 1.25rem; }
+}
+
+

@@ -260,23 +260,29 @@ namespace WebApplication2.Pages.Repos
  
         public async Task<List<Plant>> FilterPlantsAsync(string? name, int? regionId, DateTime? fromDate, DateTime? toDate)
         {
-            var query = _context.Plants.AsQueryable();
- 
-            if (!string.IsNullOrEmpty(name))
-                query = query.Where(p => p.Name.Contains(name));
- 
+            var query = _context.Plants
+                .Include(p => p.Region)
+                .Include(p => p.Category)
+                .AsQueryable();
+
+            if (!string.IsNullOrWhiteSpace(name))
+            {
+                var keyword = name.Trim();
+                query = query.Where(p => p.Name != null && EF.Functions.ILike(p.Name, $"%{keyword}%"));
+            }
+
             if (regionId.HasValue && regionId > 0)
                 query = query.Where(p => p.Regionid == regionId.Value);
- 
+
             if (fromDate.HasValue)
-                query = query.Where(p => p.Createdat >= fromDate.Value);
- 
+                query = query.Where(p => p.Createdat.HasValue && p.Createdat.Value.Date >= fromDate.Value.Date);
+
             if (toDate.HasValue)
-                query = query.Where(p => p.Createdat < toDate.Value.AddDays(1));
- 
-                // var result query.ToList();
- 
-            return await query.ToListAsync();
+                query = query.Where(p => p.Createdat.HasValue && p.Createdat.Value.Date <= toDate.Value.Date);
+
+            return await query
+                .OrderByDescending(p => p.Createdat)
+                .ToListAsync();
         }
         public async Task<(List<Plant> Plants, int TotalCount)> GetPlantsPagedAsync(
         string keyword, string region, string category, DateTime? datePlanted,

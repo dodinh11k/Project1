@@ -1,6 +1,6 @@
 {
   "Version": 1,
-  "Hash": "aEkzV9qxqMLAKaP8/RsRlgqqVpIiu/GsZw5DGyOPpwU=",
+  "Hash": "Ay6/eD65bfyhFO9BfXqgfn9DiLrrSuybvFLqqZFSZGw=",
   "Source": "WebApplication2",
   "BasePath": "_content/WebApplication2",
   "Mode": "Default",
@@ -73,11 +73,32 @@
       "RelatedAsset": "",
       "AssetTraitName": "",
       "AssetTraitValue": "",
-      "Fingerprint": "ziazhdku5u",
-      "Integrity": "9Rrj0L7dL9uVnW/di2F5f6ig/wv20lDZeI8vXUXYgRM=",
+      "Fingerprint": "vtm6d4h4vs",
+      "Integrity": "E4YkyHFTU9YrMrn4+QoBlEMF/gnElOstK/7nINSSAmc=",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\css\\Add_Edit.css"
+    },
+    {
+      "Identity": "C:\\Users\\ADMIN\\Downloads\\Project1\\WebApplication2\\WebApplication2\\wwwroot\\css\\admin-list.css",
+      "SourceId": "WebApplication2",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\ADMIN\\Downloads\\Project1\\WebApplication2\\WebApplication2\\wwwroot\\",
+      "BasePath": "_content/WebApplication2",
+      "RelativePath": "css/admin-list#[.{fingerprint}]?.css",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "gfbaa6fxip",
+      "Integrity": "pFU6bwiLxkaLpOlu9usvrUB7Qj5pWGaNGpz9d0Jat+U=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\css\\admin-list.css"
     },
     {
       "Identity": "C:\\Users\\ADMIN\\Downloads\\Project1\\WebApplication2\\WebApplication2\\wwwroot\\css\\chat.css",
@@ -157,8 +178,8 @@
       "RelatedAsset": "",
       "AssetTraitName": "",
       "AssetTraitValue": "",
-      "Fingerprint": "gxnqfydl81",
-      "Integrity": "XL2nff48tFWZ2bdkYLGmoCf6+W5WSr9MizH9AO1NTVE=",
+      "Fingerprint": "vayfmshk4h",
+      "Integrity": "ZzHOM8A2+SBM6I0fsSUtzilRp9Zm/J9rJKx3AkAYRPE=",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\css\\Profile.css"
@@ -178,8 +199,8 @@
       "RelatedAsset": "",
       "AssetTraitName": "",
       "AssetTraitValue": "",
-      "Fingerprint": "ztbn75elg9",
-      "Integrity": "Wal0Dd5llwWl02so28Zh8mWbzoQsoIJvBZoJDV0ZEV0=",
+      "Fingerprint": "hahlpfza54",
+      "Integrity": "yU8yvJniCsAQF6KwG2IDB3dldeTbszmh6PBB2tNozZ8=",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\css\\Sidebar.css"
@@ -1499,7 +1520,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "5056"
+          "Value": "4944"
         },
         {
           "Name": "Content-Type",
@@ -1507,11 +1528,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"9Rrj0L7dL9uVnW/di2F5f6ig/wv20lDZeI8vXUXYgRM=\""
+          "Value": "\"E4YkyHFTU9YrMrn4+QoBlEMF/gnElOstK/7nINSSAmc=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 14 Oct 2025 06:51:22 GMT"
+          "Value": "Wed, 15 Oct 2025 09:16:03 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -1521,12 +1542,12 @@
       "EndpointProperties": [
         {
           "Name": "integrity",
-          "Value": "sha256-9Rrj0L7dL9uVnW/di2F5f6ig/wv20lDZeI8vXUXYgRM="
+          "Value": "sha256-E4YkyHFTU9YrMrn4+QoBlEMF/gnElOstK/7nINSSAmc="
         }
       ]
     },
     {
-      "Route": "css/Add_Edit.ziazhdku5u.css",
+      "Route": "css/Add_Edit.vtm6d4h4vs.css",
       "AssetFile": "C:\\Users\\ADMIN\\Downloads\\Project1\\WebApplication2\\WebApplication2\\wwwroot\\css\\Add_Edit.css",
       "Selectors": [],
       "ResponseHeaders": [
@@ -1536,7 +1557,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "5056"
+          "Value": "4944"
         },
         {
           "Name": "Content-Type",
@@ -1544,11 +1565,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"9Rrj0L7dL9uVnW/di2F5f6ig/wv20lDZeI8vXUXYgRM=\""
+          "Value": "\"E4YkyHFTU9YrMrn4+QoBlEMF/gnElOstK/7nINSSAmc=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 14 Oct 2025 06:51:22 GMT"
+          "Value": "Wed, 15 Oct 2025 09:16:03 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -1558,7 +1579,7 @@
       "EndpointProperties": [
         {
           "Name": "fingerprint",
-          "Value": "ziazhdku5u"
+          "Value": "vtm6d4h4vs"
         },
         {
           "Name": "label",
@@ -1566,7 +1587,89 @@
         },
         {
           "Name": "integrity",
-          "Value": "sha256-9Rrj0L7dL9uVnW/di2F5f6ig/wv20lDZeI8vXUXYgRM="
+          "Value": "sha256-E4YkyHFTU9YrMrn4+QoBlEMF/gnElOstK/7nINSSAmc="
+        }
+      ]
+    },
+    {
+      "Route": "css/admin-list.css",
+      "AssetFile": "C:\\Users\\ADMIN\\Downloads\\Project1\\WebApplication2\\WebApplication2\\wwwroot\\css\\admin-list.css",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "2903"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"pFU6bwiLxkaLpOlu9usvrUB7Qj5pWGaNGpz9d0Jat+U=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Wed, 15 Oct 2025 09:16:03 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-pFU6bwiLxkaLpOlu9usvrUB7Qj5pWGaNGpz9d0Jat+U="
+        }
+      ]
+    },
+    {
+      "Route": "css/admin-list.gfbaa6fxip.css",
+      "AssetFile": "C:\\Users\\ADMIN\\Downloads\\Project1\\WebApplication2\\WebApplication2\\wwwroot\\css\\admin-list.css",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "2903"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"pFU6bwiLxkaLpOlu9usvrUB7Qj5pWGaNGpz9d0Jat+U=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Wed, 15 Oct 2025 09:16:03 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "gfbaa6fxip"
+        },
+        {
+          "Name": "label",
+          "Value": "css/admin-list.css"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-pFU6bwiLxkaLpOlu9usvrUB7Qj5pWGaNGpz9d0Jat+U="
         }
       ]
     },
@@ -1827,7 +1930,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "4602"
+          "Value": "5218"
         },
         {
           "Name": "Content-Type",
@@ -1835,11 +1938,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"XL2nff48tFWZ2bdkYLGmoCf6+W5WSr9MizH9AO1NTVE=\""
+          "Value": "\"ZzHOM8A2+SBM6I0fsSUtzilRp9Zm/J9rJKx3AkAYRPE=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 14 Oct 2025 06:51:30 GMT"
+          "Value": "Wed, 15 Oct 2025 03:43:28 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -1849,12 +1952,12 @@
       "EndpointProperties": [
         {
           "Name": "integrity",
-          "Value": "sha256-XL2nff48tFWZ2bdkYLGmoCf6+W5WSr9MizH9AO1NTVE="
+          "Value": "sha256-ZzHOM8A2+SBM6I0fsSUtzilRp9Zm/J9rJKx3AkAYRPE="
         }
       ]
     },
     {
-      "Route": "css/Profile.gxnqfydl81.css",
+      "Route": "css/Profile.vayfmshk4h.css",
       "AssetFile": "C:\\Users\\ADMIN\\Downloads\\Project1\\WebApplication2\\WebApplication2\\wwwroot\\css\\Profile.css",
       "Selectors": [],
       "ResponseHeaders": [
@@ -1864,7 +1967,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "4602"
+          "Value": "5218"
         },
         {
           "Name": "Content-Type",
@@ -1872,11 +1975,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"XL2nff48tFWZ2bdkYLGmoCf6+W5WSr9MizH9AO1NTVE=\""
+          "Value": "\"ZzHOM8A2+SBM6I0fsSUtzilRp9Zm/J9rJKx3AkAYRPE=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 14 Oct 2025 06:51:30 GMT"
+          "Value": "Wed, 15 Oct 2025 03:43:28 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -1886,7 +1989,7 @@
       "EndpointProperties": [
         {
           "Name": "fingerprint",
-          "Value": "gxnqfydl81"
+          "Value": "vayfmshk4h"
         },
         {
           "Name": "label",
@@ -1894,7 +1997,7 @@
         },
         {
           "Name": "integrity",
-          "Value": "sha256-XL2nff48tFWZ2bdkYLGmoCf6+W5WSr9MizH9AO1NTVE="
+          "Value": "sha256-ZzHOM8A2+SBM6I0fsSUtzilRp9Zm/J9rJKx3AkAYRPE="
         }
       ]
     },
@@ -1909,7 +2012,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "3701"
+          "Value": "3705"
         },
         {
           "Name": "Content-Type",
@@ -1917,11 +2020,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"Wal0Dd5llwWl02so28Zh8mWbzoQsoIJvBZoJDV0ZEV0=\""
+          "Value": "\"yU8yvJniCsAQF6KwG2IDB3dldeTbszmh6PBB2tNozZ8=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 14 Oct 2025 06:52:04 GMT"
+          "Value": "Wed, 15 Oct 2025 09:38:56 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -1931,12 +2034,12 @@
       "EndpointProperties": [
         {
           "Name": "integrity",
-          "Value": "sha256-Wal0Dd5llwWl02so28Zh8mWbzoQsoIJvBZoJDV0ZEV0="
+          "Value": "sha256-yU8yvJniCsAQF6KwG2IDB3dldeTbszmh6PBB2tNozZ8="
         }
       ]
     },
     {
-      "Route": "css/Sidebar.ztbn75elg9.css",
+      "Route": "css/Sidebar.hahlpfza54.css",
       "AssetFile": "C:\\Users\\ADMIN\\Downloads\\Project1\\WebApplication2\\WebApplication2\\wwwroot\\css\\Sidebar.css",
       "Selectors": [],
       "ResponseHeaders": [
@@ -1946,7 +2049,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "3701"
+          "Value": "3705"
         },
         {
           "Name": "Content-Type",
@@ -1954,11 +2057,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"Wal0Dd5llwWl02so28Zh8mWbzoQsoIJvBZoJDV0ZEV0=\""
+          "Value": "\"yU8yvJniCsAQF6KwG2IDB3dldeTbszmh6PBB2tNozZ8=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 14 Oct 2025 06:52:04 GMT"
+          "Value": "Wed, 15 Oct 2025 09:38:56 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -1968,7 +2071,7 @@
       "EndpointProperties": [
         {
           "Name": "fingerprint",
-          "Value": "ztbn75elg9"
+          "Value": "hahlpfza54"
         },
         {
           "Name": "label",
@@ -1976,7 +2079,7 @@
         },
         {
           "Name": "integrity",
-          "Value": "sha256-Wal0Dd5llwWl02so28Zh8mWbzoQsoIJvBZoJDV0ZEV0="
+          "Value": "sha256-yU8yvJniCsAQF6KwG2IDB3dldeTbszmh6PBB2tNozZ8="
         }
       ]
     },
@@ -7087,7 +7190,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 15 Oct 2025 02:08:52 GMT"
+          "Value": "Wed, 15 Oct 2025 07:51:58 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -7132,7 +7235,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 15 Oct 2025 02:08:52 GMT"
+          "Value": "Wed, 15 Oct 2025 07:51:58 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -7177,7 +7280,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 15 Oct 2025 02:08:52 GMT"
+          "Value": "Wed, 15 Oct 2025 07:51:58 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -7214,7 +7317,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 15 Oct 2025 02:08:52 GMT"
+          "Value": "Wed, 15 Oct 2025 07:51:58 GMT"
         },
         {
           "Name": "Cache-Control",

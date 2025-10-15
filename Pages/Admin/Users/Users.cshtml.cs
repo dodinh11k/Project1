@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.AspNetCore.Mvc;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -52,6 +53,42 @@ namespace WebApplication2.Pages.Admin
             }
  
             Users = await query.ToListAsync();
+        }
+
+        // AJAX filter cho Users
+        public async Task<PartialViewResult> OnGetFilterAsync(string? keyword, string? role, DateTime? fromDate, DateTime? toDate)
+        {
+            var q = _context.Users.AsQueryable();
+
+            if (!string.IsNullOrWhiteSpace(keyword))
+            {
+                var k = keyword.Trim().ToLower();
+                q = q.Where(u =>
+                    (u.Username != null && EF.Functions.ILike(u.Username, $"%{k}%")) ||
+                    (u.Fullname != null && EF.Functions.ILike(u.Fullname, $"%{k}%")) ||
+                    (u.Email != null && EF.Functions.ILike(u.Email, $"%{k}%"))
+                );
+            }
+
+            if (!string.IsNullOrWhiteSpace(role))
+            {
+                q = q.Where(u => u.Role == role);
+            }
+
+            if (fromDate.HasValue)
+            {
+                var d = fromDate.Value.Date;
+                q = q.Where(u => u.Createdat.HasValue && u.Createdat.Value.Date >= d);
+            }
+
+            if (toDate.HasValue)
+            {
+                var d = toDate.Value.Date;
+                q = q.Where(u => u.Createdat.HasValue && u.Createdat.Value.Date <= d);
+            }
+
+            var list = await q.OrderByDescending(u => u.Createdat).ToListAsync();
+            return Partial("_UsersTable", list);
         }
     }
 }

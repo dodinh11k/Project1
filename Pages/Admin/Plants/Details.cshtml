@@ -63,34 +63,36 @@
  
                 @foreach (var detail in Model.Plant.Plantdetails)
                 {
-                    <div class="detail-card">
-                        <h5>@detail.Title</h5>
- 
-                        @if (!string.IsNullOrEmpty(detail.Detailtext)) { <p>@detail.Detailtext</p> }
-                        @if (!string.IsNullOrEmpty(detail.Growthduration)) { <p><b>Thời gian sinh trưởng:</b> @detail.Growthduration</p> }
-                        @if (!string.IsNullOrEmpty(detail.Harvestseason)) { <p><b>Mùa thu hoạch:</b> @detail.Harvestseason</p> }
-                        @if (!string.IsNullOrEmpty(detail.Identificationsigns)) { <p><b>Dấu hiệu nhận biết:</b> @detail.Identificationsigns</p> }
-                        @if (!string.IsNullOrEmpty(detail.Commondiseases)) { <p><b>Bệnh thường gặp:</b> @detail.Commondiseases</p> }
-                        @if (!string.IsNullOrEmpty(detail.Suitableclimate)) { <p><b>Khí hậu phù hợp:</b> @detail.Suitableclimate</p> }
-                        @if (!string.IsNullOrEmpty(detail.Soilrequirements)) { <p><b>Yêu cầu đất:</b> @detail.Soilrequirements</p> }
-                        @if (!string.IsNullOrEmpty(detail.Wateringneeds)) { <p><b>Nhu cầu tưới:</b> @detail.Wateringneeds</p> }
-                        @if (!string.IsNullOrEmpty(detail.Fertilizationguidelines)) { <p><b>Bón phân:</b> @detail.Fertilizationguidelines</p> }
-                        @if (!string.IsNullOrEmpty(detail.Usage)) { <p><b>Công dụng:</b> @detail.Usage</p> }
-                        @if (!string.IsNullOrEmpty(detail.Caretips)) { <p><b>Mẹo chăm sóc:</b> @detail.Caretips</p> }
-                       
+                    <div class="detail-row">
+                        <div class="detail-card">
+                            <h5>@detail.Title</h5>
+
+                            @if (!string.IsNullOrEmpty(detail.Detailtext)) { <p>@detail.Detailtext</p> }
+                            @if (!string.IsNullOrEmpty(detail.Growthduration)) { <p><b>Thời gian sinh trưởng:</b> @detail.Growthduration</p> }
+                            @if (!string.IsNullOrEmpty(detail.Harvestseason)) { <p><b>Mùa thu hoạch:</b> @detail.Harvestseason</p> }
+                            @if (!string.IsNullOrEmpty(detail.Identificationsigns)) { <p><b>Dấu hiệu nhận biết:</b> @detail.Identificationsigns</p> }
+                            @if (!string.IsNullOrEmpty(detail.Commondiseases)) { <p><b>Bệnh thường gặp:</b> @detail.Commondiseases</p> }
+                            @if (!string.IsNullOrEmpty(detail.Suitableclimate)) { <p><b>Khí hậu phù hợp:</b> @detail.Suitableclimate</p> }
+                            @if (!string.IsNullOrEmpty(detail.Soilrequirements)) { <p><b>Yêu cầu đất:</b> @detail.Soilrequirements</p> }
+                            @if (!string.IsNullOrEmpty(detail.Wateringneeds)) { <p><b>Nhu cầu tưới:</b> @detail.Wateringneeds</p> }
+                            @if (!string.IsNullOrEmpty(detail.Fertilizationguidelines)) { <p><b>Bón phân:</b> @detail.Fertilizationguidelines</p> }
+                            @if (!string.IsNullOrEmpty(detail.Usage)) { <p><b>Công dụng:</b> @detail.Usage</p> }
+                            @if (!string.IsNullOrEmpty(detail.Caretips)) { <p><b>Mẹo chăm sóc:</b> @detail.Caretips</p> }
+                        </div>
+
+                        @if (!string.IsNullOrEmpty(detail.Imageurl))
+                        {
+                            <div class="detail-image">
+                                <img src="@detail.Imageurl" alt="@detail.Title" />
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="detail-image no-image">
+                                <span>Không có ảnh</span>
+                            </div>
+                        }
                     </div>
-                    @if (!string.IsNullOrEmpty(detail.Imageurl))
-                            {
-                                <div class="detail-image">
-                                    <img src="@detail.Imageurl" alt="@detail.Title" />
-                                </div>
-                            }
-                            else
-                            {
-                                <div class="detail-image no-image">
-                                    <span>Không có ảnh</span>
-                                </div>
-                            }
                 }
             </div>
         }
@@ -301,7 +303,8 @@ list.style.display = "block";
     .plant-card {
         background: #fff;
         border-radius: 20px;
-        @* box-shadow: 0 10px 30px rgba(0,0,0,0.1); *@
+        box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+        border: 1px solid #eee;
         overflow: hidden;
         padding: 2rem;
         transition: transform 0.3s ease, box-shadow 0.3s ease;
@@ -323,8 +326,10 @@ list.style.display = "block";
  
     .plant-header h1 {
         margin-top: 1rem;
-        font-size: 2.2rem;
+        font-size: 2.4rem;
         color: #2b2b2b;
+        font-weight: 800;
+        letter-spacing: .2px;
     }
  
     .plant-header p {
@@ -345,11 +350,13 @@ list.style.display = "block";
         border-radius: 12px;
         text-align: center;
         transition: background 0.25s ease, transform 0.25s ease;
+        border: 1px solid #ece9ff;
     }
  
     .info-item:hover {
         background: #ece9ff;
         transform: translateY(-3px);
+        box-shadow: 0 6px 16px rgba(108,99,255,0.15);
     }
  
     .info-item h5 {
@@ -360,6 +367,15 @@ list.style.display = "block";
  
     .detail-section {
         margin-top: 2.5rem;
+        display: grid;
+        gap: 1.5rem;
+    }
+
+    .detail-row {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 1.2rem;
+        align-items: stretch;
     }
  
     .detail-card {
@@ -453,7 +469,7 @@ list.style.display = "block";
  
 .related-list {
     display: flex;
-    @* flex-wrap: wrap; *@
+    flex-wrap: wrap;
     gap: 1rem;
     justify-content: center;
 }
@@ -500,10 +516,10 @@ list.style.display = "block";
  
 /* Form đánh giá */
 .review-form {
-    background: #f8f9fa;
-    border-radius: 10px;
+    background: #f9f9ff;
+    border-radius: 16px;
     padding: 20px;
-    border: 1px solid #e0e0e0;
+    border: 1px solid #ece9ff;
     margin-top: 20px;
 }
  
@@ -515,9 +531,9 @@ list.style.display = "block";
  
 .review-form textarea {
     width: 100%;
-    border-radius: 8px;
-    padding: 12px;
-    border: 1px solid #ccc;
+    border-radius: 12px;
+    padding: 12px 14px;
+    border: 1px solid #d8d8ff;
     font-size: 15px;
     resize: vertical;
     transition: all 0.2s;
@@ -525,8 +541,8 @@ list.style.display = "block";
 }
  
 .review-form textarea:focus {
-    border-color: #4CAF50;
-    box-shadow: 0 0 5px rgba(76,175,80,0.3);
+    border-color: #6c63ff;
+    box-shadow: 0 0 0 3px rgba(108,99,255,0.15);
     outline: none;
 }
  
@@ -537,57 +553,52 @@ list.style.display = "block";
 .rating-stars {
     display: flex;
     align-items: center;
-    gap: 5px;
+    gap: 8px;
     margin-bottom: 15px;
 }
- 
+
 .rating-stars i {
-    color: #ccc;
+    color: #c9c9c9;
     cursor: pointer;
-    transition: color 0.2s;
+    transition: color 0.2s, transform .1s;
+    font-size: 22px;
 }
- 
+
 .rating-stars i.active {
-    color: #FFD700;
+    color: #FFD54F;
 }
 .rating-stars i.hover {
-    color: #FFD700;
+    color: #FFD54F;
 }
+.rating-stars i:active { transform: scale(0.95); }
 /* Nút gửi đánh giá */
 .btn-review {
     background-color: #4CAF50;
     color: white;
     border: none;
     padding: 10px 20px;
-    border-radius: 8px;
-    font-weight: 500;
-    transition: background-color 0.3s, transform 0.1s;
+    border-radius: 999px;
+    font-weight: 600;
+    transition: background-color 0.25s, transform 0.1s, box-shadow .2s;
+    box-shadow: 0 8px 20px rgba(76,175,80,0.25);
 }
- 
+
 .btn-review:hover {
     background-color: #43a047;
     transform: translateY(-1px);
 }
- 
+
 .btn-review:active {
-    transform: translateY(1px);
+    transform: translateY(0);
 }
  
 /* Nảnh mô ta */
 .detail-image img {
-    max-width: 100%;
-    height: auto;
-    border-radius: 10px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-    transition: transform 0.2s ease-in-out;
-}
- 
-.detail-image img {
     width: 100%;
-    height: 60vh;         /* Ảnh chiếm đúng chiều cao khung */
-    object-fit: cover;    /* Ảnh cắt vừa khung, không bị bóp méo */
-    border-radius: 10px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    height: 420px;
+    object-fit: cover;
+    border-radius: 14px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.08);
     transition: transform 0.2s ease-in-out;
     display: block;
 }
@@ -601,9 +612,10 @@ list.style.display = "block";
 /*form đánh giá*/
 .review-container {
     background: #fff;
-    padding: 25px;
-    border-radius: 16px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    padding: 28px;
+    border-radius: 20px;
+    border: 1px solid #eee;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.06);
     margin-top: 30px;
 }
  
@@ -611,9 +623,9 @@ list.style.display = "block";
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 2px solid #e5e5e5;
-    padding-bottom: 10px;
-    margin-bottom: 20px;
+    border-bottom: 2px solid #f1f1f1;
+    padding-bottom: 12px;
+    margin-bottom: 18px;
 }
  
 .review-header-bar h3 {
@@ -637,6 +649,22 @@ list.style.display = "block";
  
 .review-list {
     margin-top: 10px;
+}
+
+.review-icons { display:flex; gap:.6rem; align-items:center; }
+.toggle-icon, .add-icon {
+    font-size: 1.25rem;
+    color: #6c63ff;
+    background: #f5f4fb;
+    border-radius: 10px;
+    padding: 6px 10px;
+    cursor: pointer;
+    transition: all .2s ease;
+    border: 1px solid #ece9ff;
+}
+.toggle-icon:hover, .add-icon:hover {
+    background: #ece9ff;
+    box-shadow: 0 6px 16px rgba(108,99,255,0.15);
 }
  
  
@@ -673,24 +701,32 @@ list.style.display = "block";
  
 .form-actions {
     margin-top: 10px;
+    display: flex;
+    gap: .8rem;
 }
  
 .btn-send {
     background: #28a745;
     color: white;
     border: none;
-    padding: 8px 14px;
-    border-radius: 8px;
+    padding: 10px 18px;
+    border-radius: 999px;
     cursor: pointer;
+    font-weight: 600;
+    box-shadow: 0 8px 20px rgba(40,167,69,0.25);
+    transition: transform .1s, box-shadow .2s, background-color .25s;
 }
  
 .btn-cancel {
     background: #dc3545;
     color: white;
     border: none;
-    padding: 8px 14px;
-    border-radius: 8px;
+    padding: 10px 18px;
+    border-radius: 999px;
     cursor: pointer;
+    font-weight: 600;
+    box-shadow: 0 8px 20px rgba(220,53,69,0.25);
+    transition: transform .1s, box-shadow .2s, background-color .25s;
 }
  
 .no-review {

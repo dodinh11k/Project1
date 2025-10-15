@@ -3,21 +3,22 @@
 *@
 <!DOCTYPE html>
 <html lang="vi">
- 
+
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - Quản trị hệ thống</title>
- 
+
     <!-- Bootstrap local và icon -->
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/admin-list.css" asp-append-version="true" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
     <link rel="stylesheet" href="~/WebApplication2.styles.css" asp-append-version="true" />
     <script src="https://cdn.jsdelivr.net/npm/@@microsoft/signalr@latest/dist/browser/signalr.min.js"></script>
- 
+
 </head>
- 
+
 <body class="admin-bg d-flex flex-column min-vh-100">
     @{
         var fullname = User.FindFirst("Fullname")?.Value;
@@ -30,37 +31,45 @@
         : User.FindFirst("Avatar")?.Value)
         : "/images/default-avatar.png";
     }
- 
+
     <!-- Sidebar cố định (partial dùng lại) -->
     @await Html.PartialAsync("_AdminSidebar", new { Avatar = avatar, FullName = fullname, Role = role })
- 
-    <script src="~/lib/bootstrap/dist/jsndle.min.js"></script>
- 
+
+    @* Bootstrap bundle is already included at the bottom; remove wrong/duplicate include *@
+
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
- 
+
     <main role="main" class="flex-fill">
- 
+
         <div class="layout-1">
             <div class="container">
                 @RenderBody()
- 
+
             </div>
         </div>
- 
+
     </main>
- 
- 
+
+
     <!-- Footer dùng chung -->
- 
- 
-    <!-- JS từ thư viện local -->
+
+
+    <!-- JS từ thư viện local: đảm bảo jQuery load trước các script phụ thuộc -->
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
- 
- 
+
+
     @RenderSection("Scripts", required: false)
 </body>
- 
+
+<style>
+    main {
+        margin-left: 250px;
+        /* Bằng đúng chiều rộng sidebar */
+        padding: 20px 30px;
+        transition: margin-left 0.3s ease;
+    }
+</style>
+
 </html>
- 
