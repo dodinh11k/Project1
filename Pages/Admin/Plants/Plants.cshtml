@@ -1,0 +1,360 @@
+@page
+@model WebApplication2.Pages.Admin.Plants.PlantsModel
+ 
+@{
+    ViewData["Title"] = "Quản lý cây trồng";
+    Layout = "_AdminLayout";
+}
+ 
+ 
+<div class="container mt-4">
+    @if (TempData["Message"] != null)
+    {
+        <div class="popup-message alert alert-success" id="popupMessage">
+            @TempData["Message"]
+        </div>
+    }
+    <h2 class="mb-4">🌱 Quản lý cây trồng</h2>
+ 
+    <!-- Filter -->
+    <form id="filterForm" class="row g-3 mb-4">
+        <div class="col-md-3">
+            <label class="form-label">Tên cây</label>
+            <input type="text" name="Name" id="txtName" class="form-control" placeholder="Nhập tên cây..." />
+        </div>
+ 
+        <div class="col-md-3">
+            <label class="form-label">Vùng miền</label>
+            <select name="RegionId" id="ddlRegion" class="form-select">
+                <option value="">-- Tất cả --</option>
+                @foreach (var region in Model.Regions)
+                {
+                    <option value="@region.Regionid">@region.Regionname</option>
+                }
+            </select>
+        </div>
+ 
+        <div class="col-md-2">
+            <label class="form-label">Từ ngày</label>
+            <!-- Tempus Dominus datepicker field -->
+            @* <div class="input-group" id="fromDatePicker" data-td-target-input="nearest" data-td-target-toggle="nearest">
+                <input id="fromDate" type="text" class="form-control" data-td-target="#fromDatePicker" />
+                <span class="input-group-text" data-td-target="#fromDatePicker" data-td-toggle="datetimepicker">
+                    <i class="fa-solid fa-calendar"></i>
+                </span>
+            </div> *@
+            <input type="date" id="fromDatePicker" name="FromDate" id="fromDate" class="form-control" />
+        </div>
+ 
+        <div class="col-md-2">
+            <label class="form-label">Đến ngày</label>
+            <input type="date" name="ToDate" id="toDate" class="form-control" />
+        </div>
+ 
+        <div class="col-md-2 d-flex align-items-end">
+            <button type="button" id="btnFilter" class="btn btn-primary me-2">
+                <i class="bi bi-funnel"></i> Lọc
+            </button>
+            <button type="button" id="resetFilter" class="btn btn-outline-secondary">
+                <i class="bi bi-x-circle"></i> Xóa lọc
+            </button>
+        </div>
+    </form>
+ 
+    <!-- Action buttons -->
+    <div class="mb-3">
+        <a href="/Admin/Plants/Create" class="btn btn-success me-2">
+            <i class="bi bi-plus-circle"></i> Thêm cây trồng
+        </a>
+        <a href="/Admin/Plants/Search" class="btn btn-info text-white">
+            <i class="bi bi-search"></i> Tìm kiếm
+        </a>
+    </div>
+ 
+    <!-- Table -->
+    <table class="table table-hover table-bordered align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>
+                    ID
+                    <a href="?sortColumn=Plantid&sortOrder=@(Model.SortColumn == "Plantid" && Model.SortOrder == "asc" ? "desc" : "asc")"
+                        class="btn btn-link btn-sm p-0 m-0">
+                        <i
+                            class="bi @(Model.SortColumn == "Plantid" && Model.SortOrder == "asc" ? "bi-caret-up-fill" : "bi-caret-down-fill")"></i>
+                    </a>
+                </th>
+                <th>
+                    Tên cây
+                    <a href="?sortColumn=Name&sortOrder=@(Model.SortColumn == "Name" && Model.SortOrder == "asc" ? "desc" : "asc")"
+                        class="btn btn-link btn-sm p-0 m-0">
+                        <i
+                            class="bi @(Model.SortColumn == "Name" && Model.SortOrder == "asc" ? "bi-caret-up-fill" : "bi-caret-down-fill")"></i>
+                    </a>
+                </th>
+                <th>
+                    Tên khoa học
+                    <a href="?sortColumn=Scientificname&sortOrder=@(Model.SortColumn == "Scientificname" && Model.SortOrder == "asc" ? "desc" : "asc")"
+                        class="btn btn-link btn-sm p-0 m-0">
+                        <i
+                            class="bi @(Model.SortColumn == "Scientificname" && Model.SortOrder == "asc" ? "bi-caret-up-fill" : "bi-caret-down-fill")"></i>
+                    </a>
+                </th>
+                <th>
+                    Vùng trồng
+                    <a href="?sortColumn=Regionname&sortOrder=@(Model.SortColumn == "Regionname" && Model.SortOrder == "asc" ? "desc" : "asc")"
+                        class="btn btn-link btn-sm p-0 m-0">
+                        <i
+                            class="bi @(Model.SortColumn == "Regionname" && Model.SortOrder == "asc" ? "bi-caret-up-fill" : "bi-caret-down-fill")"></i>
+                    </a>
+                </th>
+                <th>
+                    Ngày thêm
+                    <a href="?sortColumn=Createdat&sortOrder=@(Model.SortColumn == "Createdat" && Model.SortOrder == "asc" ? "desc" : "asc")"
+                        class="btn btn-link btn-sm p-0 m-0">
+                        <i
+                            class="bi @(Model.SortColumn == "Createdat" && Model.SortOrder == "asc" ? "bi-caret-up-fill" : "bi-caret-down-fill")"></i>
+                    </a>
+                </th>
+                <th>Hình ảnh cây trồng</th>
+                <th>Thao tác</th>
+            </tr>
+        </thead>
+        <tbody id="plantsTableBody">
+            @await Html.PartialAsync("_PlantsTable", Model.Plants)
+        </tbody>
+    </table>
+</div>
+ 
+ 
+ 
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+ 
+        setTimeout(() => {
+            const popup = document.getElementById('popupMessage');
+            if (popup) popup.remove();
+        }, 5000); // 5 giây
+ 
+ 
+        new tempusDominus.TempusDominus(document.getElementById('fromDatePicker'), {
+            display: {
+                components: {
+                    calendar: true,
+                    year: true,
+                    month: true,
+                    date: true,
+                    hours: false,
+                    minutes: false,
+                    seconds: false
+                }
+            },
+            localization: {
+                format: "dd/MM/yyyy"
+            }
+        });
+    });
+ 
+    $(document).ready(function () {
+ 
+        // --- Lọc ---
+        $("#btnFilter").click(function (e) {
+            e.preventDefault();
+ 
+            var name = $("#txtName").val();
+            var regionId = $("#ddlRegion").val();
+            var fromDate = $("#fromDate").val();
+            var toDate = $("#toDate").val();
+ 
+            $.ajax({
+                url: "?handler=Filter",   // Razor Pages handler
+                type: "GET",
+                data: {
+                    Name: name,
+                    RegionId: regionId,
+                    FromDate: fromDate,
+                    ToDate: toDate
+                },
+                beforeSend: function () {
+                    $("#btnFilter").prop("disabled", true).html('<i class="bi bi-hourglass-split"></i> Đang lọc...');
+                },
+                success: function (result) {
+                    $("#plantsTableBody").html(result);
+                },
+                error: function (xhr) {
+                    console.error("Lỗi khi gọi filter:", xhr.responseText);
+                    alert("Đã xảy ra lỗi khi lọc dữ liệu.");
+                },
+                complete: function () {
+                    $("#btnFilter").prop("disabled", false).html('<i class="bi bi-funnel"></i> Lọc');
+                }
+            });
+        });
+ 
+        // --- Reset ---
+        $("#resetFilter").click(function (e) {
+            e.preventDefault();
+            $("#filterForm")[0].reset();
+ 
+            $.ajax({
+                url: "?handler=Filter",
+                type: "GET",
+                success: function (result) {
+                    $("#plantsTableBody").html(result);
+                },
+                error: function (xhr) {
+                    console.error("Lỗi khi reset:", xhr.responseText);
+                }
+            });
+        });
+ 
+    });
+ 
+ 
+</script>
+ 
+ 
+ 
+ 
+ 
+<style>
+    /* Container */
+    .plants-container {
+        max-width: 1700px;
+        margin: 52px auto 20px 100px;
+        background: #fff;
+        border-radius: 24px;
+        box-shadow: 0 6px 28px rgba(123, 97, 255, 0.18);
+        padding: 40px 34px;
+        border: 1px solid #f1e9ff;
+    }
+ 
+    /* Title */
+    .plants-title {
+        text-align: center;
+        font-weight: 700;
+        color: #3f3d56;
+        margin-bottom: 32px;
+        font-size: 1.6rem;
+    }
+ 
+    /* Table wrapper */
+    .plants-table {
+        border-radius: 16px;
+        overflow: hidden;
+    }
+ 
+    .plants-table th {
+        background: #f8f6ff !important;
+        color: #5a3fd0;
+        font-weight: 600;
+        text-align: center;
+    }
+ 
+    .plants-table td {
+        vertical-align: middle !important;
+        background: #fff;
+    }
+ 
+    /* Action buttons */
+    .plants-actions .btn {
+        margin-right: 6px;
+        margin-bottom: 5px;
+        min-width: 80px;
+        border-radius: 10px;
+        transition: all 0.25s ease-in-out;
+    }
+ 
+    .btn-outline-primary {
+        border-color: #7b61ff;
+        color: #7b61ff;
+    }
+ 
+    .btn-outline-primary:hover {
+        background-color: #7b61ff;
+        color: #fff;
+    }
+ 
+    .btn-outline-danger {
+        border-color: #d46a6a;
+        color: #d46a6a;
+    }
+ 
+    .btn-outline-danger:hover {
+        background-color: #d46a6a;
+        color: #fff;
+    }
+ 
+    .btn-success {
+        background: #7b61ff;
+        border-color: #7b61ff;
+        color: #fff;
+        border-radius: 10px;
+    }
+ 
+    .btn-success:hover {
+        background: #5f47d6;
+        border-color: #5f47d6;
+    }
+ 
+    /* Search */
+    .search-form {
+        margin-bottom: 28px;
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+    }
+ 
+    .search-form input[type="text"] {
+        min-width: 320px;
+        border-radius: 10px;
+        border: 1px solid #e0d6ff;
+        padding: 10px 16px;
+        font-size: 1.07rem;
+        outline: none;
+        transition: border-color 0.15s, box-shadow 0.15s;
+    }
+ 
+    .search-form input[type="text"]:focus {
+        border-color: #7b61ff;
+        box-shadow: 0 0 0 3px rgba(123, 97, 255, 0.25);
+    }
+ 
+    .search-form button {
+        border-radius: 10px;
+        font-size: 1.07rem;
+        padding: 8px 22px;
+    }
+ 
+    .popup-message {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 9999;
+        padding: 12px 20px;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        background-color: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+        animation: fadeIn 0.5s ease, fadeOut 0.5s ease 4.5s forwards;
+    }
+ 
+    /* Responsive */
+    @@media (max-width: 768px) {
+        .plants-container {
+            padding: 20px 12px;
+        }
+ 
+        .plants-table th,
+        .plants-table td {
+            font-size: 0.95rem;
+        }
+ 
+        .plants-title {
+            font-size: 1.25rem;
+        }
+    }
+</style>
+ 

@@ -1,0 +1,74 @@
+@page
+@model WebApplication2.Pages.Admin.Statistics.RegionsModel
+@{
+    ViewData["Title"] = "Thống kê theo vùng";
+    Layout = "_AdminLayout";
+}
+ 
+<style>
+    @* CSS IN SITE *@
+</style>
+ 
+<div class="plants-container">
+    <h2 class="plants-title">Thống kê cây trồng theo vùng</h2>
+ 
+    <div class="mt-5">
+        <h5 class="text-center mb-3" style="color:#5a3fd0;">Biểu đồ số lượng cây theo vùng</h5>
+        <div style="max-width: 470px; margin: 0 auto;">
+            <canvas id="plantsByRegion" height="300"></canvas>
+        </div>
+    </div>
+ 
+ 
+    <div class="table-responsive plants-table">
+        <table class="table table-bordered table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>Vùng</th>
+                    <th>Số lượng cây</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.RegionStats)
+                {
+                    <tr>
+                        <td>@item.RegionName</td>
+                        <td>@item.Count</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+ 
+ 
+<script>
+    const ctx = document.getElementById('plantsByRegion').getContext('2d');
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: @Html.Raw(Json.Serialize(Model.RegionStats.Select(r => r.RegionName))),
+            datasets: [{
+                label: 'Số lượng cây',
+                data: @Html.Raw(Json.Serialize(Model.RegionStats.Select(r => r.Count))),
+                backgroundColor: '#7b61ff',
+                borderRadius: 8
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { display: false }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        stepSize: 1
+                    }
+                }
+            }
+        }
+    });
+</script>
+ 

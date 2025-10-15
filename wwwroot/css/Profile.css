@@ -1,0 +1,240 @@
+ 
+/* --- Tổng thể --- */
+.profile-wrapper {
+    background: #f5f7fb;
+    min-height: 100vh;
+    padding: 40px 0;
+}
+ 
+/* --- Container hồ sơ --- */
+.profile-details-container {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 32px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 48px 40px;
+    background: #fff;
+    border-radius: 24px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+}
+ 
+/* --- Ảnh đại diện --- */
+.profile-img-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-right: 1px solid #eee;
+    padding-right: 24px;
+    text-align: center;
+}
+ 
+.profile-img-box img {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid #e2e2e2;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    margin-bottom: 16px;
+}
+ 
+.profile-img-box .fullname {
+    font-size: 22px;
+    font-weight: 600;
+    color: #222;
+    margin-bottom: 4px;
+}
+ 
+.profile-img-box .username {
+    color: #888;
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+ 
+.user-role-badge {
+    background: #2575fc;
+    color: white;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+ 
+/* --- Thông tin người dùng --- */
+.profile-info-box {
+    padding-left: 24px;
+}
+ 
+.profile-info-box h2 {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 24px;
+    color: #222;
+}
+ 
+.table-info {
+    width: 100%;
+    border-collapse: collapse;
+}
+ 
+.table-info th,
+.table-info td {
+    padding: 12px 16px;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+}
+ 
+.table-info th {
+    background: #f9f9f9;
+    width: 180px;
+    font-weight: 600;
+}
+ 
+/* --- Phần đánh giá --- */
+.user-reviews-section {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 40px;
+}
+ 
+.user-reviews-section h3 {
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 24px;
+    color: #222;
+}
+ 
+/* --- Lưới đánh giá --- */
+.reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+ 
+/* --- Card đánh giá --- */
+.review-card {
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+ 
+.review-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+ 
+.review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+ 
+.review-card h4 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #2575fc;
+    margin: 0;
+}
+ 
+.rating-stars i {
+    color: #f4b400;
+    font-size: 16px;
+}
+ 
+.review-comment {
+    font-size: 15px;
+    color: #333;
+    font-style: italic;
+    margin-bottom: 8px;
+}
+ 
+.review-footer {
+    text-align: right;
+    color: #777;
+    font-size: 13px;
+}
+ 
+/* --- Ngôi sao đánh giá --- */
+.rating-stars {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 10px;
+}
+ 
+.rating-stars i {
+    color: #ccc;
+    /* Màu sao chưa chọn */
+    cursor: pointer;
+    transition: color 0.2s ease, transform 0.1s ease;
+    font-size: 18px;
+}
+ 
+.rating-stars i.active {
+    color: #FFD700;
+    /* Sao đã chọn */
+}
+ 
+.rating-stars i.hover {
+    color: #FFD700;
+    /* Sao khi rê chuột */
+    transform: scale(1.1);
+}
+ 
+/* --- Nút gửi đánh giá (dành cho phần form đánh giá nếu có) --- */
+.btn-review {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: background-color 0.3s, transform 0.1s;
+}
+ 
+.btn-review:hover {
+    background-color: #43a047;
+    transform: translateY(-1px);
+}
+ 
+.btn-review:active {
+    transform: translateY(1px);
+}
+ 
+/* --- Responsive --- */
+@media (max-width: 900px) {
+    .profile-details-container {
+        grid-template-columns: 1fr;
+        padding: 24px 18px;
+    }
+ 
+    .profile-img-box {
+        border-right: none;
+        padding-right: 0;
+        margin-bottom: 22px;
+    }
+ 
+    .profile-info-box {
+        padding-left: 0;
+    }
+ 
+    .user-reviews-section {
+        padding: 0 18px;
+    }
+ 
+    .profile-img-box img {
+        width: 160px;
+        height: 160px;
+    }
+}
+ 
+ 
+ 
+ 

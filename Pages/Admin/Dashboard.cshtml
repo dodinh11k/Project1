@@ -1,0 +1,221 @@
+@page
+@model WebApplication2.Pages.Admin.DashboardModel
+@{
+    ViewData["Title"] = "Dashboard Quản trị";
+    Layout = "_AdminLayout";
+}
+ 
+ 
+<h1 class="text-center mb-5">📊 Dashboard Quản trị</h1>
+ 
+ 
+<a asp-page="/Admin/ExportPdf" class="btn btn-danger" target="_blank">Xuất Report</a>
+ 
+ 
+<!-- Thống kê -->
+<div class="row g-4">
+    <div class="col-md-3">
+        <div class="dashboard-stat-card">
+            <div class="dashboard-stat-number">@Model.TotalUsers</div>
+            <div class="dashboard-stat-label">Tài khoản</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="dashboard-stat-card dashboard-stat-card-green">
+            <div class="dashboard-stat-number">@Model.TotalPlants</div>
+            <div class="dashboard-stat-label">Cây trồng</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="dashboard-stat-card dashboard-stat-card-orange">
+            <div class="dashboard-stat-number">@Model.RecentReviews?.Count</div>
+            <div class="dashboard-stat-label">Đánh giá</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="dashboard-stat-card dashboard-stat-card-red">
+            <div class="dashboard-stat-number">@Model.RecentMessages?.Count</div>
+            <div class="dashboard-stat-label">Tin nhắn</div>
+        </div>
+    </div>
+</div>
+ 
+<!-- Biểu đồ -->
+<div class="row">
+    <div class="col-md-6">
+        <div class="chart-container">
+            <h5 class="text-center">Số lượng cây theo vùng</h5>
+            <canvas id="plantsByRegion"></canvas>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="chart-container">
+            <h5 class="text-center">Tỷ lệ người dùng</h5>
+            <canvas id="usersPie"></canvas>
+        </div>
+    </div>
+</div>
+ 
+<!-- Hoạt động gần đây -->
+<div class="card mt-5 shadow-sm">
+    <div class="card-header">
+        <strong>📌 Hoạt động gần đây</strong>
+    </div>
+    <div class="card-body">
+        <div class="row recent-section">
+            <!-- Người dùng mới -->
+            <div class="col-md-6 mb-4">
+                <h6><i class="bi bi-person-plus"></i> Người dùng mới</h6>
+                @if (Model.RecentUsers?.Count > 0)
+                {
+                    <ul class="list-group list-group-flush">
+                        @foreach (var u in Model.RecentUsers)
+                        {
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <span>
+                                    <strong>@u.Username</strong>
+                                    <small class="text-muted d-block">@u.Email</small>
+                                </span>
+                                <span class="badge text-bg-light">@u.Role</span>
+                            </li>
+                        }
+                    </ul>
+                }
+                else
+                {
+ 
+                    <p class="text-muted mb-0">Chưa có dữ liệu</p>
+                    ;
+                }
+            </div>
+ 
+            <!-- Cây mới -->
+            <div class="col-md-6 mb-4">
+                <h6><i class="bi bi-leaf"></i> Cây mới</h6>
+                @if (Model.RecentPlants?.Count > 0)
+                {
+                    <ul class="list-group list-group-flush">
+                        @foreach (var plant in Model.RecentPlants)
+                        {
+                            <li class="list-group-item">
+                                <strong>@plant.Name</strong>
+                                <div class="text-muted">
+                                    Loại: @plant.Category?.Categoryname <br />
+                                    Ngày tạo: @plant.Createdat?.ToString("dd/MM/yyyy")
+                                </div>
+                            </li>
+                        }
+                    </ul>
+                }
+                else
+                {
+ 
+                    <p class="text-muted mb-0">Chưa có dữ liệu</p>
+                    ;
+                }
+            </div>
+ 
+            <!-- Đánh giá mới -->
+            <div class="col-md-6 mb-4">
+                <h6><i class="bi bi-chat-square-dots"></i> Đánh giá mới</h6>
+                @if (Model.RecentReviews?.Count > 0)
+                {
+                    <ul class="list-group list-group-flush">
+                        @foreach (var review in Model.RecentReviews)
+                        {
+                            <li class="list-group-item">
+                                <strong>@review.User?.Username</strong>
+                                <span class="badge bg-info">@review.Rating</span>
+                                <div class="text-muted">
+                                    @review.Comment <br />
+                                    Ngày: @(review.Createdat?.ToString("dd/MM/yyyy"))
+                                </div>
+                            </li>
+                        }
+                    </ul>
+                }
+                else
+                {
+ 
+                    <p class="text-muted mb-0">Chưa có dữ liệu</p>
+                    ;
+                }
+            </div>
+ 
+            <!-- Tin nhắn mới -->
+            <div class="col-md-6 mb-4">
+                <h6><i class="bi bi-chat-dots"></i> Tin nhắn mới</h6>
+                @if (Model.RecentMessages?.Count > 0)
+                {
+                    <ul class="list-group list-group-flush">
+                        @foreach (var msg in Model.RecentMessages)
+                        {
+                            <li class="list-group-item">
+                                <strong>@msg.Sender?.Username</strong>
+                                <span class="text-muted">→ @msg.Receiver?.Username</span>
+                                <div class="text-muted">
+                                    @msg.Content <br />
+                                    @(msg.Createdat?.ToString("dd/MM/yyyy HH:mm"))
+                                    @if (msg.Isread == true)
+                                    {
+                                        <span class="badge bg-success ms-1">Đã đọc</span>
+                                    }
+                                    else
+                                    {
+ 
+                                        <span class="badge bg-warning text-dark ms-1">Chưa đọc</span>
+                                    }
+                                </div>
+                            </li>
+                        }
+                    </ul>
+                }
+                else
+                {
+ 
+                    <p class="text-muted mb-0">Chưa có dữ liệu</p>
+                    ;
+                }
+            </div>
+        </div>
+    </div>
+</div>
+ 
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    // Biểu đồ cây theo vùng
+    const ctx1 = document.getElementById('plantsByRegion').getContext('2d');
+    new Chart(ctx1, {
+        type: 'bar',
+        data: {
+            labels: ['Miền Bắc', 'Miền Trung', 'Miền Nam'],
+            datasets: [{
+                label: 'Số lượng cây',
+                data: [40, 25, 30], // dữ liệu mẫu
+                backgroundColor: ['#42a5f5', '#66bb6a', '#ffa726'],
+                borderRadius: 8
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: { legend: { display: false } },
+            scales: { y: { beginAtZero: true } }
+        }
+    });
+ 
+    // Biểu đồ tỷ lệ user
+    const ctx2 = document.getElementById('usersPie').getContext('2d');
+    new Chart(ctx2, {
+        type: 'pie',
+        data: {
+            labels: ['Admin', 'Người dùng'],
+            datasets: [{
+                label: 'Tỷ lệ user',
+                data: [5, 49], // dữ liệu mẫu
+                backgroundColor: ['#ef5350', '#42a5f5']
+            }]
+        },
+        options: { responsive: true }
+    });
+</script>

@@ -1,0 +1,14 @@
+/* User page specific styles */
+.user-avatar {
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 1px solid #ddd;
+}
+.user-image-large {
+    max-width: 200px;
+    border-radius: 50%;
+    background: #f8f8f8;
+    border: 1px solid #ddd;
+}

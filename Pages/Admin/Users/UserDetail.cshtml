@@ -1,0 +1,129 @@
+@page "{id:int}"
+@model WebApplication2.Pages.Admin.Users.UserDetailModel
+@using System.Linq
+
+<link rel="stylesheet" href="~/css/Profile.css" />
+
+@{
+    var reviewCount = Model.UserReviews?.Count ?? 0;
+    double avgRating = 0.0;
+    if (reviewCount > 0)
+    {
+        var reviewsSafe = Model.UserReviews ?? new List<WebApplication2.Models.Plantreview>();
+        var ratings = reviewsSafe.Where(r => r.Rating.HasValue).Select(r => r.Rating.Value).ToList();
+        if (ratings.Any()) avgRating = Math.Round(ratings.Average(), 1);
+    }
+
+    string MaskUsername(string u)
+    {
+        if (string.IsNullOrEmpty(u)) return "";
+        if (u.Length <= 2) return new string('*', u.Length);
+        var stars = new string('*', Math.Max(3, u.Length - 4));
+        return u.Substring(0, 2) + stars + u.Substring(u.Length - 2);
+    }
+
+    string MaskEmail(string e)
+    {
+        if (string.IsNullOrEmpty(e)) return "";
+        var parts = e.Split('@');
+        if (parts.Length != 2) return new string('*', e.Length);
+        var local = parts[0];
+        var domain = parts[1];
+        if (local.Length <= 2) local = new string('*', local.Length);
+        else local = local.Substring(0, 1) + new string('*', Math.Max(2, local.Length - 2)) + local.Substring(local.Length - 1);
+        return local + "@" + domain;
+    }
+}
+
+<div class="profile-wrapper">
+    <!-- Thông tin người dùng -->
+        <div class="profile-details-container">
+            <!-- Ảnh đại diện -->
+            <div class="profile-img-box">
+                <img src="@(string.IsNullOrEmpty(Model.User?.Avatar)
+                     ? "https://via.placeholder.com/200x200?text=Avatar"
+                                     : Model.User.Avatar)" alt="Avatar" />
+
+                <h2 class="fullname">@Model.User?.Fullname</h2>
+                <p class="username">@("@" + Model.User?.Username)</p>
+
+                <div class="user-role-badge">
+                    <i class="bi bi-person-badge"></i>
+                    <span>@Model.User?.Role</span>
+                </div>
+
+                <div style="margin-top:18px; text-align:center;">
+                    <div style="font-size:14px; color:#666;">Tổng đánh giá</div>
+                    <div style="font-size:20px; font-weight:700;">@reviewCount</div>
+                    <div style="font-size:12px; color:#888; margin-top:6px;">Điểm trung bình: @((avgRating>0)? avgRating.ToString(): "-" )</div>
+                </div>
+            </div>
+
+            <div class="profile-info-box">
+                <h2>Thông tin</h2>
+                <table class="table-info">
+                    <tr><th>Họ tên</th><td>@Model.User?.Fullname</td></tr>
+                    <tr><th>Tên đăng nhập</th><td>@MaskUsername(Model.User?.Username ?? "")</td></tr>
+                    <tr><th>Vai trò</th><td>@Model.User?.Role</td></tr>
+                    <tr><th>Email</th><td>@MaskEmail(Model.User?.Email ?? "")</td></tr>
+                    <tr><th>Ngày tạo</th><td>@Model.User?.Createdat?.ToString("dd/MM/yyyy")</td></tr>
+                </table>
+            </div>
+        </div>
+ 
+    <!-- Danh sách đánh giá -->
+    <div class="user-reviews-section">
+        <h3>🌿 Các đánh giá của @Model.User?.Fullname</h3>
+ 
+        @if (Model.UserReviews?.Any() == true)
+        {
+            <div class="reviews-grid">
+                @foreach (var review in Model.UserReviews)
+                {
+                    var plantImg = string.IsNullOrEmpty(review.Plant?.Imageurl) ? "https://via.placeholder.com/80x80?text=Plant" : review.Plant.Imageurl;
+                    var plantName = review.Plant?.Name ?? "(Không rõ)";
+                    <a class="review-card plant-review-card" href="/Admin/Plants/Details/@(review.Plantid ?? 0)" role="link">
+                        <div class="review-header" style="align-items:flex-start; gap:12px;">
+                            <div style="width:80px; flex:0 0 80px;">
+                                <img src="@plantImg" alt="Plant" style="width:80px; height:80px; object-fit:cover; border-radius:8px;" />
+                            </div>
+                            <div style="flex:1;">
+                                <h4 style="margin:0;">@plantName</h4>
+                                <div class="rating-stars" style="margin-top:6px;">
+                                    @for (int i = 1; i <= 5; i++)
+                                    {
+                                        if (i <= (review.Rating ?? 0))
+                                        {
+                                            <i class="bi bi-star-fill active"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="bi bi-star"></i>
+                                        }
+                                    }
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="review-comment">“@review.Comment”</p>
+
+                        <div class="review-footer">
+                            <small>
+                                <i class="bi bi-calendar3"></i>
+                                @(review.Createdat.HasValue ? review.Createdat.Value.ToString("dd/MM/yyyy HH:mm") : "Chưa có thời gian")
+                            </small>
+                        </div>
+                    </a>
+                }
+            </div>
+
+            <!-- Clicking a review now navigates to the plant detail page -->
+        }
+        else
+        {
+            <div class="alert alert-info">
+                Người dùng này chưa có đánh giá nào.
+            </div>
+        }
+    </div>
+</div>
