@@ -1,0 +1,22 @@
+@page
+@model WebApplication2.Pages.Auth.SearchModel
+ 
+<h2>Tìm kiếm cây trồng</h2>
+<form method="get" class="search-form">
+    <input type="text" name="Query" value="@Model.Query" placeholder="Nhập tên cây hoặc tên khoa học..." />
+    <button type="submit" class="btn btn-success"><i class="bi bi-search"></i> Tìm kiếm</button>
+</form>
+ 
+@if (Model.Plants != null && Model.Plants.Count > 0)
+{
+    <ul class="list-group">
+        @foreach (var plant in Model.Plants)
+        {
+            <li class="list-group-item">@plant.Name</li>
+        }
+    </ul>
+}
+else if (!string.IsNullOrEmpty(Model.Query))
+{
+    <div class="alert alert-warning mt-2">Không tìm thấy cây trồng phù hợp.</div>
+}

@@ -1,0 +1,248 @@
+@page
+@model WebApplication2.Pages.Admin.Plants.PlantsAddModel
+ 
+@{
+    ViewData["Title"] = "Thêm cây trồng";
+    Layout = "_AdminLayout"; // Sidebar admin
+}
+<link rel="stylesheet" href="~/css/Add_Edit.css" />
+ 
+ 
+<div class="add-edit-container">
+    <!-- Cột ảnh -->
+ 
+ 
+    <div class="add-edit-img-box">
+        <label class="form-label">Xem trước hình ảnh</label>
+        <img id="plant-img-preview" src="https://via.placeholder.com/160x160?text=Avatar" alt="Vui lòng thêm ảnh "
+            style="max-width:200px; background:#f8f8f8; border:1px solid #ddd;" />
+        <div id="img-error-message"></div>
+    </div>
+ 
+    <!-- Cột form -->
+    <div class="add-edit-form-box">
+        <h2 class="add-edit-form-title mb-3">Thêm cây trồng mới</h2>
+ 
+        @if (!string.IsNullOrEmpty(Model.Message))
+        {
+            <div class="alert alert-info">@Model.Message</div>
+        }
+ 
+        <form method="post" autocomplete="off">
+            <div class="accordion" id="plantAccordion">
+ 
+                <!-- 1. THÔNG TIN CHUNG -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingGeneral">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#collapseGeneral" aria-expanded="true" aria-controls="collapseGeneral">
+                            Thông tin chung
+                        </button>
+                    </h2>
+                    <div id="collapseGeneral" class="accordion-collapse collapse show" aria-labelledby="headingGeneral"
+                        data-bs-parent="#plantAccordion">
+                        <div class="accordion-body">
+                            <div class="mb-3">
+                                <label class="form-label">Tên cây trồng</label>
+                                <input type="text" class="form-control" asp-for="Plant.Name" required
+                                    placeholder="Bắt buộc" />
+                                <span asp-validation-for="Plant.Name" class="text-danger"></span>
+                            </div>
+ 
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Tên khoa học</label>
+                                    <input type="text" class="form-control" asp-for="Plant.Scientificname"
+                                        placeholder="Không bắt buộc" />
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Xuất xứ</label>
+                                    <input type="text" class="form-control" asp-for="Plant.Origin"
+                                        placeholder="Không bắt buộc" />
+                                </div>
+                            </div>
+ 
+                            <div class="row">
+                                <div class="col-md-6 mb-3 position-relative">
+                                    <label class="form-label">Loại cây</label>
+                                    <select class="form-select" asp-for="Plant.Categoryid" required>
+                                        <option value="">-- Chọn loại cây --</option>
+                                        @foreach (var cat in Model.Categories)
+                                        {
+                                            <option value="@cat.Categoryid">@cat.Categoryname</option>
+                                        }
+                                    </select>
+                                    <span class="select-arrow">
+                                        <svg viewBox="0 0 16 16" fill="none" stroke="#2575fc" stroke-width="2"
+                                            xmlns="http://www.w3.org/2000/svg" width="18" height="18">
+                                            <path d="M4 6l4 4 4-4" />
+                                        </svg>
+                                    </span>
+                                    <span asp-validation-for="Plant.Categoryid" class="text-danger"></span>
+                                </div>
+ 
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Vùng trồng</label>
+                                    <select class="form-select" asp-for="Plant.Regionid" required>
+                                        <option value="">-- Chọn vùng trồng --</option>
+                                        @foreach (var reg in Model.Regions)
+                                        {
+                                            <option value="@reg.Regionid">@reg.Regionname</option>
+                                        }
+                                    </select>
+                                    <span asp-validation-for="Plant.Regionid" class="text-danger"></span>
+                                </div>
+                            </div>
+ 
+                            <div class="mb-3">
+                                <label class="form-label">Đường dẫn ảnh chính</label>
+                                <input type="text" class="form-control" asp-for="Plant.Imageurl"
+                                    placeholder="Không bắt buộc" id="plant-img-url" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+ 
+                <!-- 2. CHI TIẾT CÂY TRỒNG -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingDetail">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#collapseDetail" aria-expanded="false" aria-controls="collapseDetail">
+                            Thông tin chi tiết
+                        </button>
+                    </h2>
+                    <div id="collapseDetail" class="accordion-collapse collapse" aria-labelledby="headingDetail"
+                        data-bs-parent="#plantAccordion">
+                        <div class="accordion-body">
+                            <div class="mb-3">
+                                <label class="form-label">Tiêu đề chi tiết</label>
+                                <input type="text" class="form-control" asp-for="PlantDetail.Title"
+                                    placeholder="Không bắt buộc" />
+                                <span asp-validation-for="PlantDetail.Title" class="text-danger"></span>
+                            </div>
+ 
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Mùa thu hoạch</label>
+                                    <input type="text" class="form-control" asp-for="PlantDetail.Harvestseason"
+                                        placeholder="Không bắt buộc" />
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Thời gian sinh trưởng</label>
+                                    <input type="text" class="form-control" asp-for="PlantDetail.Growthduration"
+                                        placeholder="Không bắt buộc" />
+                                </div>
+                            </div>
+ 
+                            <div class="mb-3">
+                                <label class="form-label">Mô tả chi tiết</label>
+                                <textarea class="form-control" asp-for="PlantDetail.Detailtext"
+                                    placeholder="Không bắt buộc"></textarea>
+                            </div>
+ 
+                            <div class="mb-3">
+                                <label class="form-label">Ảnh chi tiết</label>
+                                <input type="text" class="form-control" asp-for="PlantDetail.Imageurl"
+                                    placeholder="Không bắt buộc" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+ 
+                <!-- 3. CHĂM SÓC & CÔNG DỤNG -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingCare">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#collapseCare" aria-expanded="false" aria-controls="collapseCare">
+                            Chăm sóc & Công dụng
+                        </button>
+                    </h2>
+                    <div id="collapseCare" class="accordion-collapse collapse" aria-labelledby="headingCare"
+                        data-bs-parent="#plantAccordion">
+                        <div class="accordion-body">
+                            <div class="mb-3">
+                                <label class="form-label">Dấu hiệu nhận biết</label>
+                                <textarea class="form-control" asp-for="PlantDetail.Identificationsigns"
+                                    placeholder="Không bắt buộc"></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Bệnh thường gặp</label>
+                                <textarea class="form-control" asp-for="PlantDetail.Commondiseases"
+                                    placeholder="Không bắt buộc"></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Yêu cầu đất</label>
+                                <textarea class="form-control" asp-for="PlantDetail.Soilrequirements"
+                                    placeholder="Không bắt buộc"></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Nhu cầu tưới nước</label>
+                                <input type="text" class="form-control" asp-for="PlantDetail.Wateringneeds"
+                                    placeholder="Không bắt buộc" />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Hướng dẫn bón phân</label>
+                                <textarea class="form-control" asp-for="PlantDetail.Fertilizationguidelines"
+                                    placeholder="Không bắt buộc"></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Công dụng</label>
+                                <textarea class="form-control" asp-for="PlantDetail.Usage"
+                                    placeholder="Không bắt buộc"></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Lưu ý chăm sóc</label>
+                                <textarea class="form-control" asp-for="PlantDetail.Caretips"
+                                    placeholder="Không bắt buộc"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+ 
+            <button type="submit" class="btn btn-success mt-3 w-100">
+                Thêm cây trồng
+            </button>
+        </form>
+    </div>
+</div>
+@section Scripts {
+    <script>
+        const imgInput = document.getElementById('plant-img-url');
+        const imgPreview = document.getElementById('plant-img-preview');
+        const errorMsg = document.getElementById('img-error-message');
+ 
+        function isImageUrl(url) {
+            return /^https?:\/\/.+\.(jpg|jpeg|png|gif|webp)$/i.test(url) ||
+                /^\/.+\.(jpg|jpeg|png|gif|webp)$/i.test(url);
+        }
+ 
+        function loadImage() {
+            let url = imgInput.value.trim();
+            errorMsg.textContent = "";
+ 
+            if (url === "") {
+                imgPreview.src = "https://via.placeholder.com/300x200?text=No+Image";
+                errorMsg.textContent = "Bạn chưa nhập đường dẫn ảnh!";
+                return;
+            }
+ 
+            if (isImageUrl(url)) {
+                imgPreview.onerror = function () {
+                    imgPreview.src = "https://via.placeholder.com/300x200?text=No+Image";
+                    errorMsg.textContent = "Đường dẫn ảnh không tồn tại hoặc bị chặn!";
+                };
+                imgPreview.onload = function () {
+                    errorMsg.textContent = "";
+                };
+                imgPreview.src = url;
+            } else {
+                imgPreview.src = "https://via.placeholder.com/300x200?text=No+Image";
+                errorMsg.textContent = "Đường dẫn ảnh không đúng định dạng!";
+            }
+        }
+ 
+        imgInput.addEventListener('input', loadImage);
+    </script>
+}
+ 

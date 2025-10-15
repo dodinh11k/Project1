@@ -1,0 +1,228 @@
+@page
+@model WebApplication2.Pages.Admin.UsersModel
+@{
+    ViewData["Title"] = "Quản lý tài khoản";
+    Layout = "_AdminLayout";
+}
+ 
+<style>
+    /* Container, title, table styles đã chuyển vào admin-list.css */
+ 
+    /* Giữ lại nếu có phần riêng */
+ 
+    /* Giữ lại nếu có phần riêng */
+ 
+    /* Giữ lại nếu có phần riêng */
+ 
+    .users-actions .btn {
+        margin-right: 6px;
+        margin-bottom: 5px;
+        min-width: 80px;
+        border-radius: 10px;
+        transition: all 0.25s ease-in-out;
+    }
+ 
+    /* Button chung đã ở admin-list.css */
+ 
+    .btn-link.btn-sm.p-0.m-0 {
+        font-size: 1rem;
+        vertical-align: middle;
+        color: #7b61ff;
+    }
+ 
+    /* Table wrapper chung đã ở admin-list.css */
+ 
+ 
+ 
+ 
+    .popup-message {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 9999;
+        padding: 12px 20px;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        background-color: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+        animation: fadeIn 0.5s ease, fadeOut 0.5s ease 4.5s forwards;
+    }
+ 
+    @@keyframes
+    fadeIn {
+        from {
+            opacity: 0;
+            transform: translateX(50px);
+        }
+ 
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+ 
+    @@keyframes
+    fadeOut {
+        to {
+            opacity: 0;
+            transform: translateX(50px);
+        }
+    }
+ 
+    @@media (max-width: 768px) {
+        .users-container {
+            padding: 20px 12px;
+        }
+ 
+        .users-table th,
+        .users-table td {
+            font-size: 0.95rem;
+        }
+ 
+        .users-title {
+            font-size: 1.25rem;
+        }
+    }
+</style>
+<div class="users-container">
+ 
+    @if (TempData["Message"] != null)
+    {
+        <div class="popup-message alert alert-success" id="popupMessage">
+            @TempData["Message"]
+        </div>
+    }
+ 
+ 
+    <h2 class="users-title">Quản lý tài khoản</h2>
+    <div class="mb-3 text-end">
+        <a href="/Admin/Users/Add" class="btn btn-success">
+            <i class="bi bi-plus-lg"></i> Thêm tài khoản
+        </a>
+    </div>
+
+    <form id="userFilterForm" class="row g-3 mb-4 search-form">
+        <div class="col-md-3">
+            <label class="form-label">Từ khóa (tài khoản, họ tên, email)</label>
+            <input type="text" id="ufKeyword" class="form-control" placeholder="Nhập từ khóa..." />
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Quyền</label>
+            <select id="ufRole" class="form-select">
+                <option value="">-- Tất cả --</option>
+                <option value="Admin">Admin</option>
+                <option value="User">User</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <label class="form-label">Từ ngày</label>
+            <input type="date" id="ufFrom" class="form-control" />
+        </div>
+        <div class="col-md-2">
+            <label class="form-label">Đến ngày</label>
+            <input type="date" id="ufTo" class="form-control" />
+        </div>
+        <div class="col-md-1 d-flex align-items-end">
+            <button type="button" id="ufBtn" class="btn btn-primary w-100"><i class="bi bi-funnel"></i> Lọc</button>
+        </div>
+        <div class="col-md-1 d-flex align-items-end">
+            <button type="button" id="ufReset" class="btn btn-outline-secondary w-100"><i class="bi bi-x-circle"></i></button>
+        </div>
+    </form>
+    <div class="table-responsive">
+        <table class="table users-table table-bordered table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>
+                        ID
+                        <a href="?sortColumn=Userid&sortOrder=@(Model.SortColumn == "Userid" && Model.SortOrder == "asc" ? "desc" : "asc")"
+                            class="btn btn-link btn-sm p-0 m-0" title="Sắp xếp">
+                            <i
+                                class="bi @(Model.SortColumn == "Userid" && Model.SortOrder == "asc" ? "bi-caret-up-fill" : "bi-caret-down-fill")"></i>
+                        </a>
+                    </th>
+                    <th>
+                        Tài khoản
+                        <a href="?sortColumn=Username&sortOrder=@(Model.SortColumn == "Username" && Model.SortOrder == "asc" ? "desc" : "asc")"
+                            class="btn btn-link btn-sm p-0 m-0" title="Sắp xếp">
+                            <i
+                                class="bi @(Model.SortColumn == "Username" && Model.SortOrder == "asc" ? "bi-caret-up-fill" : "bi-caret-down-fill")"></i>
+                        </a>
+                    </th>
+                    <th>
+                        Họ tên
+                        <a href="?sortColumn=Fullname&sortOrder=@(Model.SortColumn == "Fullname" && Model.SortOrder == "asc" ? "desc" : "asc")"
+                            class="btn btn-link btn-sm p-0 m-0" title="Sắp xếp">
+                            <i
+                                class="bi @(Model.SortColumn == "Fullname" && Model.SortOrder == "asc" ? "bi-caret-up-fill" : "bi-caret-down-fill")"></i>
+                        </a>
+                    </th>
+                    <th>
+                        Email
+                        <a href="?sortColumn=Email&sortOrder=@(Model.SortColumn == "Email" && Model.SortOrder == "asc" ? "desc" : "asc")"
+                            class="btn btn-link btn-sm p-0 m-0" title="Sắp xếp">
+                            <i
+                                class="bi @(Model.SortColumn == "Email" && Model.SortOrder == "asc" ? "bi-caret-up-fill" : "bi-caret-down-fill")"></i>
+                        </a>
+                    </th>
+                    <th>
+                        Quyền
+                        <a href="?sortColumn=Role&sortOrder=@(Model.SortColumn == "Role" && Model.SortOrder == "asc" ? "desc" : "asc")"
+                            class="btn btn-link btn-sm p-0 m-0" title="Sắp xếp">
+                            <i
+                                class="bi @(Model.SortColumn == "Role" && Model.SortOrder == "asc" ? "bi-caret-up-fill" : "bi-caret-down-fill")"></i>
+                        </a>
+                    </th>
+                    <th>
+                        Ngày tạo
+                        <a href="?sortColumn=Createdat&sortOrder=@(Model.SortColumn == "Createdat" && Model.SortOrder == "asc" ? "desc" : "asc")"
+                            class="btn btn-link btn-sm p-0 m-0" title="Sắp xếp">
+                            <i
+                                class="bi @(Model.SortColumn == "Createdat" && Model.SortOrder == "asc" ? "bi-caret-up-fill" : "bi-caret-down-fill")"></i>
+                        </a>
+                    </th>
+                    <th>Ảnh đại diện</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+            <tbody id="usersTableBody">
+                @await Html.PartialAsync("_UsersTable", Model.Users)
+            </tbody>
+        </table>
+    </div>
+</div>
+ 
+@section Scripts {
+<script>
+    setTimeout(() => { const popup = document.getElementById('popupMessage'); if (popup) popup.remove(); }, 5000);
+
+    $(document).ready(function () {
+        const filterUrl = '@Url.Page("/Admin/Users/Users", null, new { handler = "Filter" })';
+
+        $('#ufBtn').on('click', function (e) {
+            e.preventDefault();
+            const keyword = $('#ufKeyword').val();
+            const role = $('#ufRole').val();
+            const fromDate = $('#ufFrom').val();
+            const toDate = $('#ufTo').val();
+
+            $.ajax({
+                url: filterUrl,
+                type: 'GET',
+                data: { keyword: keyword, role: role, fromDate: fromDate, toDate: toDate },
+                beforeSend: () => $('#ufBtn').prop('disabled', true).html('<i class="bi bi-hourglass-split"></i>'),
+                success: (html) => { $('#usersTableBody').html(html); },
+                error: (xhr) => { console.error('Filter error', xhr.responseText); alert('Có lỗi khi lọc.'); },
+                complete: () => $('#ufBtn').prop('disabled', false).html('<i class="bi bi-funnel"></i> Lọc')
+            });
+        });
+
+        $('#ufReset').on('click', function (e) {
+            e.preventDefault();
+            $('#userFilterForm')[0].reset();
+            $.ajax({ url: filterUrl, type: 'GET', success: (html) => $('#usersTableBody').html(html) });
+        });
+    });
+</script>
+}

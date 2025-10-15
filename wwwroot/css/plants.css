@@ -1,0 +1,17 @@
+/* Plants page specific styles */
+.plant-image {
+    width: 120px;
+    height: 80px;
+    object-fit: contain;
+}
+.review-list-hidden {
+    display: none;
+}
+.review-form-hidden {
+    display: none;
+}
+.plant-detail-title {
+    color: #333;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}

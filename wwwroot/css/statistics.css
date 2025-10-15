@@ -1,0 +1,8 @@
+/* Statistics page specific styles */
+.statistics-title {
+    color: #5a3fd0;
+}
+.statistics-container {
+    max-width: 470px;
+    margin: 0 auto;
+}

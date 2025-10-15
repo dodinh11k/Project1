@@ -1,0 +1,40 @@
+@page
+@model WebApplication2.Pages.Admin.Statistics.UsersModel
+@{
+    ViewData["Title"] = "Thống kê tài khoản";
+    Layout = "_AdminLayout";
+}
+ 
+<style>
+    @* CSS IN SITE *@
+</style>
+ 
+<div class="plants-container">
+    <h2 class="plants-title">Thống kê tài khoản người dùng</h2>
+ 
+    <div class="mb-4"><strong>Tổng số tài khoản:</strong> @Model.TotalUsers</div>
+ 
+    <div class="mb-4"><strong>Số lượng theo quyền:</strong></div>
+    <div class="table-responsive plants-table mb-4">
+        <table class="table table-bordered table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>Quyền</th>
+                    <th>Số lượng</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.UsersByRole)
+                {
+                    <tr>
+                        <td>@item.Role</td>
+                        <td>@item.Count</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+ 
+   
+</div>
+ 

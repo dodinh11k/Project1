@@ -1,0 +1,237 @@
+@{
+   
+    var fullname = User.FindFirst("Fullname")?.Value;
+   
+    var isLoggedIn = User.Identity.IsAuthenticated;
+    var username = isLoggedIn ? User.Identity.Name : null;
+    var userid = isLoggedIn ? User.FindFirst("UserId")?.Value : null;
+    var role = isLoggedIn ? User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value : null;
+    var avatar = isLoggedIn ? (string.IsNullOrWhiteSpace(User.FindFirst("Avatar")?.Value)
+        ? "/images/default-avatar.png"
+        : User.FindFirst("Avatar")?.Value)
+        : "/images/default-avatar.png";
+ 
+}
+ 
+<style>
+    /* Header style */
+    header.site-header {
+        @* position:absolute; *@
+        background: #fff;
+        border-bottom: 1px solid #eaeaea;
+        padding: 0.8rem 0;
+        z-index: 999999;
+    }
+ 
+    .site-header .logo {
+        font-size: 1.4rem;
+        font-weight: 600;
+        color: #111;
+        text-decoration: none;
+        transition: transform 0.2s ease, color 0.2s ease;
+    }
+ 
+    .logo:hover {
+        transform: scale(1.1);
+        color: #007bff;
+    }
+ 
+    .navbar-custom {
+        background: transparent;
+    }
+ 
+    .site-header .nav-link {
+        color: #333 !important;
+        font-weight: 500;
+        padding: 0.5rem 1rem;
+        transition: color 0.2s ease, transform 0.2s ease;
+    }
+ 
+    .site-header .nav-link:hover,
+    .site-header .nav-link.active {
+        color: #007bff !important;
+        transform: scale(1.05);
+    }
+ 
+    /* Dropdown smooth */
+    .dropdown-menu {
+        display: block;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(10px);
+        transition: all 0.25s ease;
+    }
+ 
+    .dropdown.show .dropdown-menu {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+ 
+    /* Icon effect */
+    .navbar-expand-lg .navbar-nav .nav-link {
+        padding-left: 2rem;
+ 
+ 
+    }
+ 
+    .nav-link i {
+        transition: transform 0.2s ease, color 0.2s ease;
+    }
+ 
+    .nav-link i:hover {
+        transform: scale(1.2);
+        color: #007bff;
+    }
+ 
+    /* Search bar effect */
+    .search-bar input {
+        border-radius: 2rem;
+        padding: 0.4rem 1rem;
+        font-size: 0.9rem;
+        width: 160px;
+        transition: width 0.3s ease;
+    }
+ 
+    .search-bar input:focus {
+        width: 220px;
+    }
+ 
+    .search-bar button {
+        border-radius: 2rem;
+        font-size: 0.9rem;
+        padding: 0.4rem 1rem;
+    }
+ 
+ 
+    @@media (max-width: 991px) {
+        .navbar-nav {
+            flex-direction: column !important;
+            align-items: flex-start !important;
+        }
+    }
+</style>
+ 
+@* https://png.pngtree.com/png-vector/20220309/ourmid/pngtree-green-sprout-leaf-logo-design-template-p… *@
+<header class="site-header shadow-sm">
+ 
+ 
+    <div class="container d-flex justify-content-between align-items-center">
+        <!-- Logo -->
+ 
+ 
+        <a href="/Index" class="logo">
+ 
+            <a href="/Index" class="logo d-flex align-items-center text-decoration-none">
+                <i class="fa-solid fa-leaf fs-3 text-success">
+                </i>
+                <span class="fw-bold fs-5 text-dark"> Plant Tree</span>
+            </a>
+ 
+        </a>
+ 
+        <!-- Navigation -->
+        <nav class="navbar navbar-expand-lg navbar-custom p-0 m-0">
+            <ul class="navbar-nav d-flex align-items-center">
+                <li class="nav-item">
+                    <a class="nav-link" asp-page="/Index">HOME</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" asp-page="/PlantList">PLANTS</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" asp-page="/Auth/ChatUser">Chat</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" asp-page="/Contact">CONTACT</a>
+                </li>
+            </ul>
+        </nav>
+ 
+        <!-- Right side: Account + Search -->
+        <div class="d-flex align-items-center gap-3">
+            <!-- User dropdown -->
+            <div class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle d-flex align-items-center gap-2" href="#" role="button"
+                    data-bs-toggle="dropdown" aria-expanded="false">
+ 
+                    @if (string.IsNullOrEmpty(username))
+                    {
+                        <!-- Nếu chưa login -->
+                        <i class="bi bi-person-circle fs-5"></i>
+                        <span>Account</span>
+                    }
+                    else
+                    {
+                        @if (!string.IsNullOrWhiteSpace(avatar))
+                        {
+                            <!-- Có avatar -->
+                           
+                            <img src="@avatar" alt="avatar" class="rounded-circle"
+                                style="width:28px; height:28px; object-fit:cover;">
+                        }
+                        else
+                        {
+                            <!-- Không có avatar thì hiện icon -->
+                            <i class="bi bi-person-circle fs-5"></i>
+                        }
+ 
+                        <span>@fullname</span>
+                    }
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end">
+                    @if (string.IsNullOrEmpty(username))
+                    {
+                        <li><a class="dropdown-item" asp-page="/Auth/Login">Login</a></li>
+                        <li><a class="dropdown-item" asp-page="/Auth/Register">Register</a></li>
+                    }
+                    else
+                    {
+                        @if (!string.IsNullOrEmpty(role) && role == "Admin")
+                        {
+                            <li><a class="dropdown-item" asp-page="/Admin/Dashboard">Dashboard</a></li>
+                        }
+                        <li><a class="dropdown-item" href="/Auth/EditProfile">Profile</a></li>
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+                        <li>
+                            <form method="post" asp-page="/Auth/Logout" style="display:inline;">
+                                <button type="submit" class="dropdown-item">Logout</button>
+                            </form>
+                        </li>
+                    }
+                </ul>
+            </div>
+ 
+            <!-- Search -->
+            <form class="d-flex search-bar" role="search" method="get" action="/PlantList">
+                <input class="form-control me-2" type="search" name="Keyword" placeholder="Search..."
+                    aria-label="Search">
+                <button class="btn btn-outline-secondary" type="submit">Go</button>
+            </form>
+        </div>
+    </div>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // Dropdown hover effect
+            document.querySelectorAll('.dropdown').forEach(function (dropdown) {
+                dropdown.addEventListener('mouseenter', function () {
+                    this.classList.add('show');
+                    this.querySelector('.dropdown-menu').classList.add('show');
+                });
+                dropdown.addEventListener('mouseleave', function () {
+                    this.classList.remove('show');
+                    this.querySelector('.dropdown-menu').classList.remove('show');
+                });
+            });
+        });
+    </script>
+</header>
+ 
+ 
+<!-- JavaScript -->
+ 
+ 
+ 
+ 

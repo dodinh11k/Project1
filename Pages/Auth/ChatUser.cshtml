@@ -1,0 +1,13 @@
+@page
+@model WebApplication2.Pages.Auth.ChatUserModel
+@{
+    ViewData["Title"] = "Chat với Admin";
+     Layout = "_Layout";
+}
+ 
+<div class="container mt-4">
+    <h2>Chat Box</h2>
+    @await Component.InvokeAsync("ChatUser")
+</div>
+ 
+    

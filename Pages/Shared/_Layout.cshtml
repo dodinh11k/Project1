@@ -1,0 +1,137 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+ 
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Hệ thống tra cứu cây trồng</title>
+ 
+    <!-- Bootstrap từ local -->
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+ 
+    <link rel="stylesheet" href="~/WebApplication2.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@@microsoft/signalr@latest/dist/browser/signalr.min.js"></script>
+ 
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+ 
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/dashboard.css" asp-append-version="true" />
+</head>
+ 
+<body class="d-flex flex-column min-vh-100">
+    @{
+        var fullname = User.FindFirst("Fullname")?.Value;
+        var isLoggedIn = User.Identity.IsAuthenticated;
+        var username = isLoggedIn ? User.Identity.Name : null;
+        var userid = isLoggedIn ? User.FindFirst("UserId")?.Value : null;
+        var role = isLoggedIn ? User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value : null;
+        var avatar = isLoggedIn ? (string.IsNullOrWhiteSpace(User.FindFirst("Avatar")?.Value)
+        ? "/images/default-avatar.png"
+        : User.FindFirst("Avatar")?.Value)
+        : "/images/default-avatar.png";
+    }
+ 
+    @await Html.PartialAsync("_Header")
+ 
+    <main role="main" class="flex-fill">
+        <div class="container-fluid">
+            <div class="row no-gutters">
+                <div class="col-md-2 d-none d-md-block p-0">
+                    <img src="/images/Untitled.png" class="ad-left" alt="Quảng cáo" style="display:none;" />
+                </div>
+ 
+                <div class="col-md-12 position-relative">
+                    @RenderBody()
+ 
+                    <!-- Nút Chat có tooltip -->
+                    <button id="toggle-chats" class="btn btn-primary"
+                        style="position: fixed; bottom: 10px; left: 90%; transform: translateX(-50%); z-index: 1000;"
+                        data-bs-toggle="tooltip" data-bs-placement="top" title="Mở chat với admin">
+                        <i class="bi bi-chat-dots-fill"></i>
+                    </button>
+ 
+                    <!-- Nút ẩn/hiện quảng cáo -->
+                    <button id="toggle-ads" class="btn btn-sm btn-secondary"
+                        style="position: fixed; bottom: 2px; left: 50%; transform: translateX(-50%); z-index: 1000;">
+                        Hiện quảng cáo
+                    </button>
+                </div>
+ 
+ 
+ 
+ 
+                <div class="col-md-2 d-none d-md-block p-0">
+                    <img src="/images/Untitled.png" class="ad-right" alt="Quảng cáo" style="display:none;" />
+                </div>
+            </div>
+        </div>
+    </main>
+ 
+    <div id="chatBoxContainer" style="display: none; position: fixed; bottom: 0px; right: 20px; z-index: 998;">
+        @await Component.InvokeAsync("ChatUser")
+    </div>
+ 
+    @await Html.PartialAsync("_Footer")
+ 
+    <script>
+        @RenderSection("Scripts", required: false)
+    </script>
+ 
+    <script>
+ 
+        // Toggle Ads
+ 
+        const toggleBtn = document.getElementById("toggle-ads");
+        const adLeft = document.querySelector(".ad-left");
+        const adRight = document.querySelector(".ad-right");
+ 
+        // Mặc định ẩn quảng cáo
+        let adsVisible = false;
+        toggleBtn.addEventListener("click", function () {
+            adsVisible = !adsVisible;
+ 
+            adLeft.style.display = adsVisible ? "block" : "none";
+            adRight.style.display = adsVisible ? "block" : "none";
+            toggleBtn.textContent = adsVisible ? "Ẩn quảng cáo" : "Hiện quảng cáo";
+        });
+ 
+ 
+        // Toggle Chat
+        document.getElementById("toggle-chats").addEventListener("click", function () {
+            const chatBox = document.getElementById("chatBoxContainer");
+            this.style.display = "none"; // Ẩn nút chat
+            chatBox.style.display = "block"; // Hiện khung chat
+        });
+ 
+        document.addEventListener("DOMContentLoaded", function () {
+            var closeBtn = document.getElementById("closeChatBtn");
+            if (closeBtn) {
+                closeBtn.addEventListener("click", function () {
+                    document.getElementById("chatBoxContainer").style.display = "none";
+                    document.getElementById("toggle-chats").style.display = "block";
+                });
+            }
+        });
+ 
+ 
+ 
+ 
+ 
+        // Kích hoạt tooltip bootstrap
+        document.addEventListener("DOMContentLoaded", function () {
+            var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+            tooltipTriggerList.map(function (tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl, {
+                    trigger: 'hover' // chỉ hiện khi hover
+                });
+            });
+        });
+    </script>
+</body>
+ 
+</html>

@@ -1,0 +1,222 @@
+@page
+@model WebApplication2.Pages.Admin.Plants.PlantsModel
+ 
+@{
+    ViewData["Title"] = "Quản lý cây trồng";
+    Layout = "_AdminLayout";
+}
+ 
+ 
+<div class="plants-container">
+    @if (TempData["Message"] != null)
+    {
+        <div class="popup-message alert alert-success" id="popupMessage">
+            @TempData["Message"]
+        </div>
+    }
+    <h2 class="plants-title">🌱 Quản lý cây trồng</h2>
+ 
+    <!-- Filter -->
+    <form id="filterForm" class="row g-3 mb-4 search-form">
+        <div class="col-md-3">
+            <label class="form-label">Tên cây</label>
+            <input type="text" name="Name" id="txtName" class="form-control" placeholder="Nhập tên cây..." />
+        </div>
+ 
+        <div class="col-md-3">
+            <label class="form-label">Vùng miền</label>
+            <select name="RegionId" id="ddlRegion" class="form-select">
+                <option value="">-- Tất cả --</option>
+                @foreach (var region in Model.Regions)
+                {
+                    <option value="@region.Regionid">@region.Regionname</option>
+                }
+            </select>
+        </div>
+ 
+        <div class="col-md-2">
+            <label class="form-label">Từ ngày</label>
+            <!-- Tempus Dominus datepicker field -->
+            @* <div class="input-group" id="fromDatePicker" data-td-target-input="nearest" data-td-target-toggle="nearest">
+                <input id="fromDate" type="text" class="form-control" data-td-target="#fromDatePicker" />
+                <span class="input-group-text" data-td-target="#fromDatePicker" data-td-toggle="datetimepicker">
+                    <i class="fa-solid fa-calendar"></i>
+                </span>
+            </div> *@
+            <input type="date" name="FromDate" id="fromDate" class="form-control" />
+        </div>
+ 
+        <div class="col-md-2">
+            <label class="form-label">Đến ngày</label>
+            <input type="date" name="ToDate" id="toDate" class="form-control" />
+        </div>
+ 
+        <div class="col-md-2 d-flex align-items-end">
+            <button type="button" id="btnFilter" class="btn btn-primary me-2">
+                <i class="bi bi-funnel"></i> Lọc
+            </button>
+            <button type="button" id="resetFilter" class="btn btn-outline-secondary">
+                <i class="bi bi-x-circle"></i> Xóa lọc
+            </button>
+        </div>
+    </form>
+ 
+    <!-- Action buttons -->
+    <div class="mb-3">
+        <a href="/Admin/Plants/Create" class="btn btn-success me-2">
+            <i class="bi bi-plus-circle"></i> Thêm cây trồng
+        </a>
+        <a href="/Admin/Plants/Search" class="btn btn-info text-white">
+            <i class="bi bi-search"></i> Tìm kiếm
+        </a>
+    </div>
+ 
+    <!-- Table -->
+    <div class="table-responsive">
+    <table class="table plants-table table-bordered table-hover align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>
+                    ID
+                    <a href="?sortColumn=Plantid&sortOrder=@(Model.SortColumn == "Plantid" && Model.SortOrder == "asc" ? "desc" : "asc")"
+                        class="btn btn-link btn-sm p-0 m-0">
+                        <i
+                            class="bi @(Model.SortColumn == "Plantid" && Model.SortOrder == "asc" ? "bi-caret-up-fill" : "bi-caret-down-fill")"></i>
+                    </a>
+                </th>
+                <th>
+                    Tên cây
+                    <a href="?sortColumn=Name&sortOrder=@(Model.SortColumn == "Name" && Model.SortOrder == "asc" ? "desc" : "asc")"
+                        class="btn btn-link btn-sm p-0 m-0">
+                        <i
+                            class="bi @(Model.SortColumn == "Name" && Model.SortOrder == "asc" ? "bi-caret-up-fill" : "bi-caret-down-fill")"></i>
+                    </a>
+                </th>
+                <th>
+                    Tên khoa học
+                    <a href="?sortColumn=Scientificname&sortOrder=@(Model.SortColumn == "Scientificname" && Model.SortOrder == "asc" ? "desc" : "asc")"
+                        class="btn btn-link btn-sm p-0 m-0">
+                        <i
+                            class="bi @(Model.SortColumn == "Scientificname" && Model.SortOrder == "asc" ? "bi-caret-up-fill" : "bi-caret-down-fill")"></i>
+                    </a>
+                </th>
+                <th>
+                    Vùng trồng
+                    <a href="?sortColumn=Regionname&sortOrder=@(Model.SortColumn == "Regionname" && Model.SortOrder == "asc" ? "desc" : "asc")"
+                        class="btn btn-link btn-sm p-0 m-0">
+                        <i
+                            class="bi @(Model.SortColumn == "Regionname" && Model.SortOrder == "asc" ? "bi-caret-up-fill" : "bi-caret-down-fill")"></i>
+                    </a>
+                </th>
+                <th>
+                    Ngày thêm
+                    <a href="?sortColumn=Createdat&sortOrder=@(Model.SortColumn == "Createdat" && Model.SortOrder == "asc" ? "desc" : "asc")"
+                        class="btn btn-link btn-sm p-0 m-0">
+                        <i
+                            class="bi @(Model.SortColumn == "Createdat" && Model.SortOrder == "asc" ? "bi-caret-up-fill" : "bi-caret-down-fill")"></i>
+                    </a>
+                </th>
+                <th>Hình ảnh cây trồng</th>
+                <th>Thao tác</th>
+            </tr>
+        </thead>
+        <tbody id="plantsTableBody">
+            @await Html.PartialAsync("_PlantsTable", Model.Plants)
+        </tbody>
+    </table>
+    </div>
+</div>
+ 
+ 
+ 
+@section Scripts
+{
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+ 
+        setTimeout(() => {
+            const popup = document.getElementById('popupMessage');
+            if (popup) popup.remove();
+        }, 5000); // 5 giây
+ 
+        // If Tempus Dominus is present and used, initialize safely. Otherwise skip.
+        if (window.tempusDominus && document.getElementById('fromDatePicker')) {
+            try {
+                new tempusDominus.TempusDominus(document.getElementById('fromDatePicker'), {
+                    display: { components: { calendar: true, year: true, month: true, date: true, hours: false, minutes: false, seconds: false } },
+                    localization: { format: "dd/MM/yyyy" }
+                });
+            } catch (e) { console.warn('TempusDominus init skipped:', e); }
+        }
+    });
+ 
+    $(document).ready(function () {
+
+        const filterUrl = '@Url.Page("/Admin/Plants/Plants", null, new { handler = "Filter" })';
+ 
+        // --- Lọc ---
+        $("#btnFilter").click(function (e) {
+            e.preventDefault();
+            console.log('Filter clicked');
+ 
+            var name = $("#txtName").val();
+            var regionId = $("#ddlRegion").val();
+            var fromDate = $("#fromDate").val();
+            var toDate = $("#toDate").val();
+ 
+            $.ajax({
+                url: filterUrl,   // Razor Pages handler
+                type: "GET",
+                data: {
+                    Name: name,
+                    RegionId: regionId,
+                    FromDate: fromDate,
+                    ToDate: toDate
+                },
+                beforeSend: function () {
+                    $("#btnFilter").prop("disabled", true).html('<i class="bi bi-hourglass-split"></i> Đang lọc...');
+                },
+                success: function (result) {
+                    $("#plantsTableBody").html(result);
+                },
+                error: function (xhr) {
+                    console.error("Lỗi khi gọi filter:", xhr.responseText);
+                    alert("Đã xảy ra lỗi khi lọc dữ liệu.");
+                },
+                complete: function () {
+                    $("#btnFilter").prop("disabled", false).html('<i class="bi bi-funnel"></i> Lọc');
+                }
+            });
+        });
+ 
+        // --- Reset ---
+        $("#resetFilter").click(function (e) {
+            e.preventDefault();
+            $("#filterForm")[0].reset();
+ 
+            $.ajax({
+                url: filterUrl,
+                type: "GET",
+                success: function (result) {
+                    $("#plantsTableBody").html(result);
+                },
+                error: function (xhr) {
+                    console.error("Lỗi khi reset:", xhr.responseText);
+                }
+            });
+        });
+ 
+    });
+ 
+ 
+</script>
+}
+ 
+ 
+ 
+ 
+ 
+<style>
+    /* Trang Plants chỉ giữ lại phần cần riêng nếu có */
+</style>
+ 

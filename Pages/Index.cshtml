@@ -1,0 +1,386 @@
+﻿@page
+@model WebApplication2.Pages.HomeModel
+@{
+    ViewData["Title"] = "Trang chủ";
+    Layout = "_Layout";
+}
+ 
+<style>
+    /* === RESET VÀ CƠ BẢN === */
+    body {
+        background: #ffffff;
+        font-family: "Segoe UI", Roboto, sans-serif;
+        color: #333;
+        margin: 0;
+        padding: 0;
+    }
+ 
+    .home-container {
+        max-width: 1300px;
+        margin: 0 auto;
+        padding: 40px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 70px;
+    }
+ 
+    h2.section-title {
+        font-size: 1.6rem;
+        font-weight: bold;
+        color: #2d2b44;
+        border-left: 6px solid #2d2b44;
+        padding-left: 14px;
+        margin-bottom: 25px;
+    }
+ 
+    /* === HERO === */
+    .hero {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: linear-gradient(135deg, #f0f2f7, #e9ebf5);
+        padding: 60px;
+        border-radius: 24px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+        gap: 50px;
+    }
+ 
+    .hero-content {
+        flex: 1;
+    }
+ 
+    .hero-content h1 {
+        font-size: 2.8rem;
+        font-weight: 700;
+        margin-bottom: 15px;
+        color: #222;
+    }
+ 
+    .hero-content p {
+        color: #555;
+        font-size: 1.1rem;
+        line-height: 1.7;
+        margin-bottom: 25px;
+    }
+ 
+    .hero-content a.btn {
+        background: #2d2b44;
+        color: #fff;
+        padding: 13px 30px;
+        border-radius: 10px;
+        font-weight: 500;
+        text-decoration: none;
+        transition: background 0.3s ease;
+    }
+ 
+    .hero-content a.btn:hover {
+        background: #464276;
+    }
+ 
+    .hero img {
+        width: 500px;
+        border-radius: 18px;
+        object-fit: cover;
+    }
+ 
+    /* === PLANT GRID === */
+    .plant-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 25px;
+    }
+ 
+    .plant-card {
+        background: #fff;
+        border-radius: 18px;
+        padding: 20px;
+        text-decoration: none;
+        color: inherit;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.06);
+        transition: transform 0.25s ease;
+    }
+ 
+    .plant-card:hover {
+        transform: translateY(-6px);
+    }
+ 
+    .plant-card img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        border-radius: 12px;
+        margin-bottom: 15px;
+    }
+ 
+    .plant-card h3 {
+        font-size: 1.2rem;
+        margin: 0;
+    }
+ 
+    .plant-card p {
+        margin: 5px 0;
+        font-size: 0.95rem;
+        color: #666;
+    }
+ 
+    .rating {
+        margin-top: 8px;
+        font-size: 0.95rem;
+        color: #444;
+        font-weight: 500;
+    }
+ 
+    /* === USER SECTION === */
+    .user-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 20px;
+    }
+ 
+    a.user-card {
+        display: flex;
+        align-items: center;
+        background: #f7f7f7;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+        padding: 16px 20px;
+        margin-bottom: 16px;
+        gap: 16px;
+        max-width: 340px;
+        text-decoration: none;
+        transition: box-shadow 0.2s;
+    }
+ 
+    /*IMAGE*/
+    .user-card:hover {
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+    }
+ 
+    .user-card img {
+        border-radius: 50%;
+        border: 2px solid #4CAF50;
+        object-fit: cover;
+        background: #fff;
+        width: 80px;
+        height: 80px;
+        margin-right: 12px;
+        box-shadow: 0 1px 4px rgba(76, 175, 80, 0.06);
+    }
+ 
+    .user-card h4 {
+        margin: 0 0 2px 0;
+        font-size: 1.08em;
+        color: #333;
+        font-weight: 600;
+    }
+ 
+    .user-card p {
+        margin: 2px 0 0 0;
+        font-size: 0.97em;
+        color: #666;
+    }
+ 
+    /* === CATEGORY === */
+    .category-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 20px;
+    }
+ 
+    .category-card {
+        background: #fff;
+        padding: 28px;
+        border-radius: 16px;
+        text-align: center;
+        font-weight: 500;
+        color: #2d2b44;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.05);
+        transition: transform 0.3s ease;
+    }
+ 
+    .category-card:hover {
+        transform: translateY(-6px);
+        background: #f7f7fb;
+    }
+ 
+    /* === BLOG / KNOWLEDGE === */
+    .knowledge-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 25px;
+    }
+ 
+    .knowledge-card {
+        background: #fff;
+        border-radius: 16px;
+        padding: 25px;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+        transition: transform 0.3s ease;
+    }
+ 
+    .knowledge-card h4 {
+        margin-top: 0;
+        font-size: 1.2rem;
+    }
+ 
+    .knowledge-card p {
+        font-size: 0.95rem;
+        color: #666;
+        margin: 12px 0;
+    }
+ 
+    .knowledge-card a {
+        text-decoration: none;
+        color: #2d2b44;
+        font-weight: 500;
+    }
+ 
+    .knowledge-card:hover {
+        transform: translateY(-5px);
+    }
+ 
+    @@media (max-width: 992px) {
+        .hero {
+            flex-direction: column;
+            text-align: center;
+            padding: 40px;
+        }
+ 
+        .hero img {
+            width: 100%;
+        }
+    }
+</style>
+ 
+<div class="home-container">
+    @if (!string.IsNullOrEmpty(Model.Message))
+    {
+        <div class="alert alert-info alert-message-right" id="auto-hide-alert">
+            @Model.Message
+        </div>
+    }
+ 
+    <!-- Người bình luận nhiều nhất -->
+    <section>
+        <h2 class="section-title">👩‍🌾 Người dùng tích cực nhất</h2>
+        @if (Model.TopReviewers != null && Model.TopReviewers.Any())
+        {
+            <div class="user-grid">
+                @foreach (var user in Model.TopReviewers)
+                {
+                    <a href="/Admin/Users/UserDetail/@user.UserId" class="user-card">
+                        <img src="@user.Avatar" alt="@user.FullName" width="40" height="40" />
+                        <div>
+                            <h4>@user.FullName</h4>
+                            <p>@user.TotalReviews đánh giá</p>
+                            <p>@user.AvgRating/5 điểm</p>
+                        </div>
+                    </a>
+                }
+            </div>
+        }
+        else
+        {
+            <p>Chưa có người dùng nào hoạt động nổi bật.</p>
+        }
+    </section>
+    <!-- Hero -->
+    @if (Model.TopPlant != null)
+    {
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Khám phá thế giới cây trồng</h1>
+                <p>Nơi bạn có thể tìm hiểu, đánh giá và chia sẻ kinh nghiệm về các loại cây trồng đa dạng nhất.</p>
+                <a href="/Admin/Plants/Details/@Model.TopPlant.Plantid" class="btn">Khám phá ngay</a>
+            </div>
+            <img src="@Model.TopPlant.Imageurl" alt="@Model.TopPlant.Name" />
+        </section>
+    }
+ 
+    <!-- Cây được đánh giá cao nhất -->
+    <section>
+        <h2 class="section-title">Cây có điểm đánh giá cao nhất</h2>
+        @if (Model.HighRatingPlants != null && Model.HighRatingPlants.Any())
+        {
+            <div class="plant-grid">
+                @foreach (var plant in Model.HighRatingPlants)
+                {
+                    <a href="/Admin/Plants/Details/@plant.Plantid" class="plant-card">
+                        <img src="@plant.Imageurl" alt="@plant.Name" />
+                        <h3>@plant.Name</h3>
+                        <p><em>@plant.Scientificname</em></p>
+                        <div class="rating">Điểm trung bình: @String.Format("{0:0.0}", plant.Avgrating)/5</div>
+                    </a>
+                }
+            </div>
+        }
+        else
+        {
+            <p>Không có dữ liệu về cây được đánh giá cao nhất.</p>
+        }
+    </section>
+ 
+    <!-- Cây có nhiều đánh giá nhất -->
+    <section>
+        <h2 class="section-title">Cây được đánh giá nhiều nhất</h2>
+        @if (Model.MostReviewedPlants != null && Model.MostReviewedPlants.Any())
+        {
+            <div class="plant-grid">
+                @foreach (var plant in Model.MostReviewedPlants)
+                {
+                    <a href="/Admin/Plants/Details/@plant.Plantid" class="plant-card">
+                        <img src="@plant.Imageurl" alt="@plant.Name" />
+                        <h3>@plant.Name</h3>
+                        <p>Tổng số đánh giá: @plant.Ratingcount</p>
+                        <div class="rating">Trung bình: @String.Format("{0:0.0}", plant.Avgrating)/5</div>
+                    </a>
+                }
+            </div>
+        }
+        else
+        {
+            <p>Hiện chưa có cây nào được đánh giá nhiều.</p>
+        }
+    </section>
+ 
+ 
+ 
+    <!-- Danh mục -->
+    <section>
+        <h2 class="section-title">Danh mục cây trồng</h2>
+        <div class="category-grid">
+            <div class="category-card">Cây lương thực</div>
+            <div class="category-card">Cây ăn quả</div>
+            <div class="category-card">Cây công nghiệp</div>
+            <div class="category-card">Rau củ</div>
+            <div class="category-card">Cây gia vị</div>
+        </div>
+    </section>
+ 
+    <!-- Blog -->
+    <section>
+        <h2 class="section-title">Tin tức & Kiến thức</h2>
+        <div class="knowledge-grid">
+            <div class="knowledge-card">
+                <h4>Hướng dẫn trồng cây ăn quả</h4>
+                <p>Cách chọn giống, bón phân và chăm sóc đúng kỹ thuật để cây phát triển tốt.</p>
+                <a href="#">Đọc thêm</a>
+            </div>
+            <div class="knowledge-card">
+                <h4>5 loại cây dễ trồng trong nhà</h4>
+                <p>Gợi ý những loại cây phù hợp cho không gian sống hiện đại, ít tốn công chăm sóc.</p>
+                <a href="#">Đọc thêm</a>
+            </div>
+            <div class="knowledge-card">
+                <h4>Ứng dụng công nghệ vào nông nghiệp 2025</h4>
+                <p>Xu hướng trồng trọt thông minh, tiết kiệm nước và tối ưu năng suất.</p>
+                <a href="#">Đọc thêm</a>
+            </div>
+        </div>
+    </section>
+ 
+</div>
+ 
+ 

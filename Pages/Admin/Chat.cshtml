@@ -1,0 +1,436 @@
+@page "{receiverId:int?}"
+@model WebApplication2.Pages.Admin.ChatModel
+@{
+    ViewData["Title"] = "Chat cá nhân";
+    Layout = "_AdminLayout";
+}
+ 
+ 
+ 
+<div class="chat-container">
+ 
+    <!-- Danh sách user bên trái -->
+    <div class="chat-users-list">
+        <h5>Danh sách người dùng</h5>
+        <ul>
+            @foreach (var user in Model.Users)
+            {
+                <li class="@(user.Userid == Model.ReceiverId ? "active" : "")">
+                    <a href="@Url.Page("/Admin/Chat", new { receiverId = user.Userid })"
+                        style="display: flex; align-items: center; justify-content: space-between;">
+                        <img src="@user.Avatar" alt="avatar" />
+                        <span style="flex: 1; margin-left: 8px;">@user.Fullname</span>
+                        <span class="username" style="margin-left: auto; color: #7b61ff;">(#@user.Username)</span>
+                    </a>
+                </li>
+            }
+        </ul>
+    </div>
+ 
+    <!-- Khung chat bên phải -->
+    <div class="chat-box-area">
+        <div class="chat-title">
+            Chat với @(Model.Users.FirstOrDefault(u => u.Userid == Model.ReceiverId)?.Fullname ?? "Người dùng")
+            (@("#" + Model.Users.FirstOrDefault(u => u.Userid == Model.ReceiverId)?.Username))
+        </div>
+ 
+        <div class="chat-messages" id="chat-box">
+            @if (Model.Messages != null && Model.Messages.Count > 0)
+            {
+                foreach (var msg in Model.Messages)
+                {
+                    <div class="chat-message-row @(msg.Senderid == Model.CurrentUserId ? "text-end" : "text-start")">
+                        <span class="chat-message-badge">
+                            @(msg.Sender != null ? msg.Sender.Username : "User " + msg.Senderid)
+                        </span>
+                        <span class="chat-message-content">
+                            @msg.Content
+                        </span>
+ 
+                        @if (msg.Senderid == Model.CurrentUserId)
+                        {
+                            <span class="chat-message-status" style="font-size: 12px; color: gray;">
+                                @(msg.Isread == true ? "Đã xem" : "Chưa xem")
+                            </span>
+                        }
+                    </div>
+                }
+            }
+            else
+            {
+                <span class="text-muted">Chưa có tin nhắn nào...</span>
+            }
+        </div>
+ 
+        <!-- ✅ Không dùng form nữa -->
+        <div class="chats-form">
+            <input type="hidden" id="receiverId" value="@Model.ReceiverId" />
+            <input type="text" id="messageInput" placeholder="Nhập tin nhắn..." />
+            <button type="button" id="sendBtn">Gửi</button>
+ 
+        </div>
+    </div>
+ 
+</div>
+ 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/7.0.5/signalr.min.js"></script>
+ 
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const userId = @Model.CurrentUserId;
+        const receiverId = @Model.ReceiverId;
+        const chatBox = document.getElementById("chat-box");
+        const messageInput = document.getElementById("messageInput");
+        const sendBtn = document.getElementById("sendBtn");
+ 
+        const connection = new signalR.HubConnectionBuilder()
+            .withUrl("/chatHub?userId=" + userId)
+            .withAutomaticReconnect()
+            .build();
+ 
+            // 🟢 Nhận tin nhắn
+            connection.on("ReceiveMessage", function (msg) {
+                // Only process messages that belong to this conversation
+                if (
+                    (msg.senderId === receiverId && msg.receiverId === userId) ||
+                    (msg.senderId === userId && msg.receiverId === receiverId) ||
+                    (msg.senderid === receiverId && msg.receiverid === userId) ||
+                    (msg.senderid === userId && msg.receiverid === receiverId)
+                ) {
+                    // If the last message is a local optimistic message with same content and sender, update it instead of duplicating
+                    const lastChild = chatBox.lastElementChild;
+                    const incomingContent = msg.content || msg.Content;
+                    const incomingSender = msg.senderId || msg.Senderid;
+
+                    if (lastChild && lastChild.classList.contains('local') && incomingSender === userId) {
+                        const contentEl = lastChild.querySelector('.chat-message-content');
+                        if (contentEl && contentEl.innerText === incomingContent) {
+                            // Remove local flag and keep the element (server acknowledged)
+                            lastChild.classList.remove('local');
+                            const statusEl = lastChild.querySelector('.chat-message-status');
+                            if (statusEl) statusEl.innerText = '✔ (Đã gửi)';
+                            return;
+                        }
+                    }
+
+                    appendMessage(msg);
+                }
+            });
+
+            // Khi có thông báo đã đọc -> cập nhật các message của chính user (text-end)
+            connection.on("MessagesMarkedAsRead", function (info) {
+                if (info && (info.senderId === userId || info.senderid === userId)) {
+                    document.querySelectorAll('.chat-message-row.text-end .chat-message-status').forEach(el => {
+                        el.innerText = '✔✔ Đã xem';
+                        el.style.color = '#4CAF50';
+                    });
+                }
+            });
+
+            // Gửi tin nhắn: tạo optimistic UI trước, sau đó invoke server
+            sendBtn.addEventListener("click", function () {
+                const content = messageInput.value.trim();
+                if (content) {
+                    // Append locally with 'local' marker and 'Đã gửi' pending status
+                    appendMessage({ senderId: userId, content: content }, true);
+                    messageInput.value = "";
+
+                    connection.invoke("SendMessage", userId, receiverId, content)
+                        .catch(err => console.error(err.toString()));
+                }
+            });
+
+            messageInput.addEventListener("keypress", function (e) {
+                if (e.key === "Enter") {
+                    sendBtn.click();
+                    e.preventDefault();
+                }
+            });
+
+            // Append message helper: supports optimistic local messages when isLocal=true
+            function appendMessage(msg, isLocal = false) {
+                const div = document.createElement("div");
+                const senderId = msg.senderId || msg.Senderid;
+                const isSelf = senderId === userId;
+                const who = isSelf ? "Tôi" : (msg.senderName || msg.Sender?.Username || "User");
+
+                const status = isSelf ? `<span class="chat-message-status text-muted">✔ (Chưa xem)</span>` : "";
+
+                div.className = "chat-message-row " + (isSelf ? "text-end" : "text-start");
+                if (isLocal && isSelf) div.classList.add('local');
+
+                div.innerHTML = `
+                    <span class="chat-message-badge">${who}</span>
+                    <span class="chat-message-content">${escapeHtml(msg.content || msg.Content)}</span>
+                    ${status}
+                `;
+                chatBox.appendChild(div);
+                chatBox.scrollTop = chatBox.scrollHeight;
+            }
+        function escapeHtml(s) {
+            return (s || "").replace(/[&<>"']/g, c => (
+                { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+            ));
+        }
+ 
+        sendBtn.addEventListener("click", function () {
+            const content = messageInput.value.trim();
+            if (content) {
+                connection.invoke("SendMessage", userId, receiverId, content)
+                    .catch(err => console.error(err.toString()));
+                messageInput.value = "";
+            }
+        });
+ 
+        messageInput.addEventListener("keypress", function (e) {
+            if (e.key === "Enter") {
+                sendBtn.click();
+                e.preventDefault();
+            }
+        });
+ 
+        connection.start()
+            .then(() => console.log("Connected to ChatHub"))
+            .catch(err => console.error("Connection error:", err));
+        if (receiverId && userId) {
+            connection.invoke("MarkAsRead", receiverId, userId)
+                .catch(err => console.error("MarkAsRead error:", err));
+        }
+    });
+ 
+ 
+ 
+    window.onload = function () {
+        var chatBox = document.getElementById('chat-box');
+        if (chatBox) {
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+    };
+ 
+</script>
+ 
+ 
+<style>
+    .chat-container {
+        max-width: 1200px;
+        margin: 52px auto 20px auto;
+        background: #fff;
+        border-radius: 24px;
+        box-shadow: 0 6px 28px rgba(123, 97, 255, 0.18);
+        padding: 40px 34px;
+        border: 1px solid #f1e9ff;
+        display: flex;
+        gap: 32px;
+        min-height: 600px;
+ 
+        /* Thêm dòng này */
+        overflow: auto;
+    }
+ 
+    .chat-message-status {
+        font-size: 12px;
+        color: gray;
+        display: block;
+        margin-top: 2px;
+    }
+ 
+    .chat-users-list {
+        flex: 0 0 320px;
+        background: #f8f6ff;
+        border-radius: 16px;
+        padding: 24px 12px;
+        box-shadow: 0 2px 10px rgba(123, 97, 255, 0.07);
+        border: 1px solid #e0d6ff;
+        height: 100%;
+        overflow-y: auto;
+    }
+ 
+    .chat-users-list h5 {
+        text-align: center;
+        color: #5a3fd0;
+        font-size: 1.15rem;
+        margin-bottom: 18px;
+        font-weight: 600;
+    }
+ 
+    .chat-users-list ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+ 
+    .chat-users-list li {
+        margin-bottom: 8px;
+        border-radius: 10px;
+        transition: background 0.15s;
+    }
+ 
+    .chat-users-list li.active,
+    .chat-users-list li:hover {
+        background: #7b61ff22;
+    }
+ 
+    .chat-users-list a {
+        display: flex;
+        align-items: center;
+        text-decoration: none;
+        color: #3f3d56;
+        padding: 10px 8px;
+    }
+ 
+    .chat-users-list img {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        margin-right: 12px;
+        border: 2px solid #e0d6ff;
+    }
+ 
+    .chat-users-list .username {
+        font-weight: 600;
+    }
+ 
+    .chat-box-area {
+        flex: 1 1 0%;
+        background: #f7f7fa;
+        border-radius: 16px;
+        padding: 24px 24px 12px 24px;
+        border: 1px solid #e0d6ff;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+    }
+ 
+    .chat-title {
+        text-align: left;
+        font-weight: 700;
+        color: #5a3fd0;
+        margin-bottom: 16px;
+        font-size: 1.2rem;
+    }
+ 
+    .chat-messages {
+        flex: 1;
+        overflow-y: auto;
+        max-height: 600px;
+        min-height: 600px;
+        margin-bottom: 14px;
+    }
+ 
+    .chat-message-row {
+        margin-bottom: 14px;
+        display: flex;
+        flex-direction: column;
+    }
+ 
+    .chat-message-row.text-end {
+        align-items: flex-end;
+    }
+ 
+    .chat-message-row.text-start {
+        align-items: flex-start;
+    }
+ 
+    .chat-message-badge {
+        background: #7b61ff;
+        color: #fff;
+        border-radius: 10px;
+        padding: 4px 10px;
+        font-size: 0.95rem;
+        margin-bottom: 4px;
+        font-weight: 500;
+    }
+ 
+    .chat-message-content {
+        display: inline-block;
+        max-width: 70%;
+        background: #e9ecef;
+        padding: 10px 16px;
+        border-radius: 10px;
+        font-size: 1.07rem;
+        color: #3f3d56;
+        word-break: break-word;
+        margin-bottom: 2px;
+    }
+ 
+    .chat-message-row.text-end .chat-message-content {
+        background: #d6c9ff;
+    }
+ 
+    .chat-message-time {
+        font-size: 0.87rem;
+        color: #aaa;
+        margin-left: 6px;
+    }
+ 
+    .chat-form {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        margin-top: 8px;
+    }
+ 
+    .chat-form input[type="text"] {
+        flex: 1;
+        border-radius: 10px;
+        border: 1px solid #e0d6ff;
+        padding: 10px 16px;
+        font-size: 1.07rem;
+        outline: none;
+        transition: border-color 0.15s, box-shadow 0.15s;
+    }
+ 
+    .chat-form input[type="text"]:focus {
+        border-color: #7b61ff;
+        box-shadow: 0 0 0 3px rgba(123, 97, 255, 0.25);
+    }
+ 
+    .chat-form button {
+        border-radius: 10px;
+        font-size: 1.07rem;
+        padding: 8px 28px;
+        background: #7b61ff;
+        border: 1px solid #7b61ff;
+        color: #fff;
+        font-weight: 600;
+        transition: background 0.2s, border-color 0.2s;
+    }
+ 
+    .chat-form button:hover {
+        background: #5a3fd0;
+        border-color: #5a3fd0;
+    }
+ 
+    /* Responsive */
+    @@media (max-width: 1024px) {
+        .chat-container {
+            flex-direction: column;
+            padding: 24px 6px;
+        }
+ 
+        .chat-users-list {
+            flex: none;
+            margin-bottom: 18px;
+            padding: 16px 6px;
+        }
+ 
+        .chat-box-area {
+            padding: 18px 6px;
+        }
+    }
+ 
+    @@edia (max-width: 670px) {
+        .chat-container {
+            padding: 8px 2px;
+        }
+ 
+        .chat-title {
+            font-size: 1rem;
+        }
+ 
+        .chat-message-content {
+            font-size: 0.95rem;
+            padding: 8px 10px;
+        }
+    }
+</style>

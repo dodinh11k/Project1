@@ -1,0 +1,71 @@
+@page "{id:int}"
+@model WebApplication2.Pages.Admin.Users.EditModel
+@{
+    ViewData["Title"] = "Sửa tài khoản";
+    Layout = "_AdminLayout";
+}
+<link rel="stylesheet" href="~/css/Add_Edit.css" />
+ 
+ 
+<div class="add-edit-container">
+    <!-- Cột ảnh đại diện bên trái -->
+    <div class="add-edit-img-box">
+        <label class="form-label">Ảnh đại diện</label>
+        <img id="avatar-preview"
+            src="@(string.IsNullOrEmpty(Model.User?.Avatar) ? "https://via.placeholder.com/100x100?text=Avatar" : Model.User.Avatar)"
+            alt="Avatar preview"
+            style="max-width:200px; border-radius:50%; background:#f8f8f8; border:1px solid #ddd;" />
+        <div id="img-error-message"></div>
+    </div>
+ 
+    <!-- Cột form bên phải -->
+    <div class="add-edit-form-box">
+        <h2 class="add-edit-form-title">Sửa thông tin tài khoản</h2>
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+            <input type="hidden" asp-for="User.Userid" />
+            <div class="mb-3">
+                <label class="form-label">Tên tài khoản</label>
+                <input type="text" class="form-control" asp-for="User.Username" required />
+                <span asp-validation-for="User.Username" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Họ tên</label>
+                <input type="text" class="form-control" asp-for="User.Fullname" />
+                <span asp-validation-for="User.Fullname" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-control" asp-for="User.Email" />
+                <span asp-validation-for="User.Email" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Quyền</label>
+                <select class="form-select" asp-for="User.Role">
+                    <option value="User">User</option>
+                    <option value="Admin">Admin</option>
+                </select>
+                <span asp-validation-for="User.Role" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">URL ảnh đại diện</label>
+                <input type="text" class="form-control" asp-for="User.Avatar" placeholder="URL ảnh (không bắt buộc)"
+                    id="avatar-url" />
+                <span asp-validation-for="User.Avatar" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-success">Lưu thay đổi</button>
+            @if (!string.IsNullOrEmpty(Model.Message))
+            {
+                <div class="alert alert-info mt-3">@Model.Message</div>
+            }
+        </form>
+    </div>
+</div>
+<script>
+    const avatarInput = document.getElementById('avatar-url');
+    const avatarPreview = document.getElementById('avatar-preview');
+    avatarInput.addEventListener('input', function () {
+        const url = avatarInput.value.trim();
+        avatarPreview.src = url || "https://via.placeholder.com/100x100?text=Avatar";
+    });
+</script>

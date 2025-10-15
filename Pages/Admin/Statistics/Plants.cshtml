@@ -1,0 +1,96 @@
+@page
+@model WebApplication2.Pages.Admin.Statistics.PlantsModel
+@{
+    ViewData["Title"] = "Thống kê cây trồng";
+    Layout = "_AdminLayout";
+}
+ 
+<style>
+    @* CSS IN SITE *@
+</style>
+ 
+<div class="plants-container">
+    <h2 class="plants-title">Thống kê cây trồng</h2>
+ 
+    <div class="section-title">Tổng số cây trồng: @Model.TotalPlants</div>
+ 
+ 
+    <div class="mt-5">
+        <h5 class="text-center mb-3" style="color:#5a3fd0;">Biểu đồ cây trồng được đánh giá cao</h5>
+        <div style="max-width: 470px; margin: 0 auto;">
+            <canvas id="topRatedPlantsChart" height="300"></canvas>
+        </div>
+    </div>
+ 
+    <div class="section-title">Top cây trồng được đánh giá cao</div>
+    <div class="table-responsive plants-table">
+        <table class="table table-bordered table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>Tên cây</th>
+                    <th>Điểm trung bình</th>
+                    <th>Số lượt đánh giá</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.TopRatedPlants != null && Model.TopRatedPlants.Any())
+                {
+                    foreach (var plant in Model.TopRatedPlants)
+                    {
+                        <tr>
+                            <td>@plant.Name</td>
+                            <td>@plant.Avgrating</td>
+                            <td>@plant.Ratingcount</td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="3" class="text-center">Không có dữ liệu đánh giá</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+ 
+<script>
+    const ctx = document.getElementById('topRatedPlantsChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: @Html.Raw(Json.Serialize(Model.TopRatedPlants.Select(p => p.Name))),
+            datasets: [{
+                label: 'Điểm trung bình',
+                data: @Html.Raw(Json.Serialize(Model.TopRatedPlants.Select(p => p.Avgrating))),
+                backgroundColor: '#7b61ff',
+                borderRadius: 8
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { display: false },
+                tooltip: {
+                    callbacks: {
+                        afterLabel: function(context) {
+                            const ratingCounts = @Html.Raw(Json.Serialize(Model.TopRatedPlants.Select(p => p.Ratingcount)));
+                            return 'Số lượt đánh giá: ' + ratingCounts[context.dataIndex];
+                        }
+                    }
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 5,
+                    ticks: {
+                        stepSize: 0.5
+                    }
+                }
+            }
+        }
+    });
+</script>
+ 

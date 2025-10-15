@@ -1,0 +1,107 @@
+@model dynamic
+ 
+<link rel="stylesheet" href="~/css/Sidebar.css" />
+ 
+<div class="admin-sidebar">
+    <!-- User -->
+    <div class="sidebar-user">
+        <img src="@Model.Avatar" alt="Avatar" class="sidebar-avatar" />
+        <div class="sidebar-user-info">
+            <div class="sidebar-user-name">@Model.FullName</div>
+            <div class="sidebar-user-role">@Model.Role</div>
+        </div>
+    </div>
+ 
+    <div class="sidebar-title">
+        Admin Dashboard
+    </div>
+ 
+    <nav class="nav flex-column">
+        <a class="nav-link @(Context.Request.Path.StartsWithSegments("/Index") ? "active" : "")" href="/Index">
+            <i class="bi bi-house"></i> Trang chủ
+        </a>
+ 
+        <a class="nav-link @(Context.Request.Path.StartsWithSegments("/Admin/Dashboard") ? "active" : "")"
+           href="/Admin/Dashboard">
+            <i class="bi bi-grid"></i> Trang tổng quan
+        </a>
+ 
+        <!-- Thống kê hệ thống -->
+        <div class="sidebar-dropdown">
+            <a class="nav-link main-link @(Context.Request.Path.StartsWithSegments("/Admin/Statistics") ? "active" : "")">
+                <i class="bi bi-bar-chart-line"></i> Thống kê hệ thống
+                <i class="bi bi-chevron-down"></i>
+            </a>
+            <div class="sidebar-dropdown-menu">
+                <a class="nav-link" href="/Admin/Statistics/Plants"><i class="bi bi-tree"></i> Thống kê cây trồng</a>
+                <a class="nav-link" href="/Admin/Statistics/Categories"><i class="bi bi-tags"></i> Thống kê theo loại</a>
+                <a class="nav-link" href="/Admin/Statistics/Regions"><i class="bi bi-geo-alt"></i> Thống kê theo vùng</a>
+                <a class="nav-link" href="/Admin/Statistics/Users"><i class="bi bi-people"></i> Thống kê người dùng</a>
+            </div>
+        </div>
+ 
+        <!-- Quản lý tài khoản -->
+        <div class="sidebar-dropdown">
+            <a class="nav-link main-link @(Context.Request.Path.StartsWithSegments("/Admin/Users/Users") ? "active" : "")"
+               href="/Admin/Users/Users">
+                <i class="bi bi-person"></i> Quản lý tài khoản
+                <i class="bi bi-chevron-down"></i>
+            </a>
+            <div class="sidebar-dropdown-menu">
+                <a class="nav-link" href="/Admin/Users/Add"><i class="bi bi-person-plus"></i> Thêm tài khoản</a>
+                <a class="nav-link" href="/Admin/Users/Search"><i class="bi bi-search"></i> Xóa tài khoản</a>
+                <a class="nav-link" href="/Admin/Users/Users"><i class="bi bi-list"></i> Danh sách tài khoản</a>
+            </div>
+        </div>
+ 
+        <!-- Quản lý cây trồng -->
+        <div class="sidebar-dropdown">
+            <a class="nav-link main-link @(Context.Request.Path.StartsWithSegments("/Admin/Plants/Plants") ? "active" : "")"
+               href="/Admin/Plants/Plants">
+                <i class="bi bi-flower3"></i> Quản lý cây trồng
+                <i class="bi bi-chevron-down"></i>
+            </a>
+            <div class="sidebar-dropdown-menu">
+                <a class="nav-link" href="/Admin/Plants/Add"><i class="bi bi-plus-circle"></i> Thêm cây trồng</a>
+                <a class="nav-link" href="/Admin/Plants/SearchAdmin"><i class="bi bi-search"></i> Tìm kiếm cây trồng</a>
+                <a class="nav-link" href="/Admin/Plants/Plants"><i class="bi bi-list"></i> Danh sách cây trồng</a>
+            </div>
+        </div>
+        <a class="nav-link @(Context.Request.Path.StartsWithSegments("/Admin/Chat") ? "active" : "")"
+           href="/Admin/Chat">
+            <i class="bi bi-chat-dots"></i> Chat với người dùng
+        </a>
+    </nav>
+</div>
+ 
+<script>
+    document.querySelectorAll(".sidebar-dropdown").forEach(item => {
+        let openTimeout, closeTimeout;
+        const mainLink = item.querySelector(".main-link");
+ 
+        // Hover (desktop)
+        item.addEventListener("mouseenter", function () {
+            clearTimeout(closeTimeout);
+            openTimeout = setTimeout(() => item.classList.add("open"), 150);
+        });
+        item.addEventListener("mouseleave", function () {
+            clearTimeout(openTimeout);
+            closeTimeout = setTimeout(() => item.classList.remove("open"), 180);
+        });
+ 
+        // Click toggle (mobile)
+        if (mainLink) {
+            mainLink.setAttribute('role', 'button');
+            mainLink.setAttribute('aria-expanded', 'false');
+ 
+            mainLink.addEventListener("click", function (e) {
+                if (window.matchMedia("(max-width: 991px)").matches) {
+                    e.preventDefault();
+                    item.classList.toggle("open");
+                    const expanded = item.classList.contains("open");
+                    mainLink.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+                }
+            });
+        }
+    });
+</script>

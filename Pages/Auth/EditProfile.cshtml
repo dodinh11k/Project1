@@ -1,0 +1,205 @@
+@page
+@model WebApplication2.Pages.Auth.EditProfileModel
+ 
+@{
+    ViewData["Title"] = "Chỉnh sửa hồ sơ cá nhân";
+    Layout = "_Layout";
+}
+ 
+<style>
+    .profile-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+    }
+ 
+    .profile-card {
+        background: #fff;
+        border-radius: 24px;
+        max-width: 500px;
+        width: 100%;
+        padding: 50px 40px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+    }
+ 
+    .profile-card h2 {
+        font-size: 26px;
+        font-weight: 600;
+        margin-bottom: 28px;
+        color: #222;
+        text-align: center;
+    }
+ 
+    .avatar-preview {
+        text-align: center;
+        margin-bottom: 18px;
+    }
+ 
+    .avatar-preview img {
+        width: 100px;
+        height: 100px;
+        object-fit: cover;
+        border-radius: 50%;
+        margin-bottom: 10px;
+        border: 1px solid #eee;
+        background: #f8f8f8;
+    }
+ 
+    .avatar-preview i {
+        font-size: 100px;
+        color: #6c757d;
+        margin-bottom: 10px;
+    }
+ 
+    .form-group {
+        margin-bottom: 18px;
+    }
+ 
+    .form-control {
+        width: 100%;
+        padding: 12px 14px;
+        border-radius: 24px;
+        border: 1px solid #ccc;
+        background: #fdfdfd;
+        font-size: 15px;
+        transition: all 0.2s ease;
+    }
+ 
+    .form-control:focus {
+        outline: none;
+        border-color: #111;
+        background: #fff;
+    }
+ 
+    .btn-save {
+        width: 100%;
+        padding: 12px;
+        border-radius: 24px;
+        font-weight: 600;
+        font-size: 16px;
+        background: #111;
+        color: #fff;
+        border: none;
+        transition: background 0.2s;
+    }
+ 
+    .btn-save:hover {
+        background: #333;
+    }
+ 
+    .alert {
+        margin-top: 16px;
+        border-radius: 6px;
+        font-size: 14px;
+    }
+ 
+    #avatar-img-error-message {
+        color: #d32f2f;
+        font-size: 14px;
+        margin-top: 4px;
+        text-align: center;
+    }
+</style>
+ 
+<div class="profile-wrapper">
+    <div class="profile-card">
+        <h2>Chỉnh sửa hồ sơ cá nhân</h2>
+ 
+        <form method="post">
+            <!-- Avatar -->
+            <div class="avatar-preview">
+                @if (!string.IsNullOrWhiteSpace(Model.EditUser.Avatar) &&
+                                (Model.EditUser.Avatar.EndsWith(".jpg") || Model.EditUser.Avatar.EndsWith(".jpeg") ||
+                                Model.EditUser.Avatar.EndsWith(".png") || Model.EditUser.Avatar.EndsWith(".gif") ||
+                                Model.EditUser.Avatar.EndsWith(".webp")))
+                {
+                    <img id="avatar-img-preview" src="@Model.EditUser.Avatar" alt="Avatar" />
+                }
+                else
+                {
+                    <i class="bi bi-person-circle" id="avatar-img-preview"></i>
+                }
+ 
+                <input type="text" class="form-control mt-2" asp-for="EditUser.Avatar" id="avatar-img-url"
+                    placeholder="Đường dẫn ảnh đại diện" />
+                <div id="avatar-img-error-message"></div>
+            </div>
+ 
+            <!-- Username -->
+            <div class="form-group">
+                <input type="text" class="form-control" asp-for="EditUser.Username" placeholder="Username" disabled />
+            </div>
+ 
+            <!-- Fullname -->
+            <div class="form-group">
+                <input type="text" class="form-control" asp-for="EditUser.Fullname" placeholder="Full name" />
+            </div>
+ 
+            <!-- Email -->
+            <div class="form-group">
+                <input type="email" class="form-control" asp-for="EditUser.Email" placeholder="Email" />
+            </div>
+ 
+            <button type="submit" class="btn-save">Lưu thay đổi</button>
+ 
+            @if (!string.IsNullOrEmpty(Model.Message))
+            {
+                <div class="alert alert-success mt-3">@Model.Message</div>
+            }
+        </form>
+    </div>
+</div>
+ 
+<script>
+    const $imgInput = $('#avatar-img-url');
+    const $errorMsg = $('#avatar-img-error-message');
+ 
+    function isImageUrl(url) {
+        return /^https?:\/\/.+\.(jpg|jpeg|png|gif|webp)$/i.test(url) ||
+            /^\/.+\.(jpg|jpeg|png|gif|webp)$/i.test(url);
+    }
+ 
+    function showIcon() {
+        $('#avatar-img-preview').replaceWith(
+            `<i class="bi bi-person-circle" id="avatar-img-preview"></i>`
+        );
+    }
+ 
+    function showImage(url) {
+        $('#avatar-img-preview').replaceWith(
+            `<img id="avatar-img-preview" src="${url}" alt="Avatar" />`
+        );
+    }
+ 
+    function loadImage() {
+        let url = $imgInput.val().trim();
+        $errorMsg.text("");
+        if (url === "") {
+            showIcon();
+            $errorMsg.text("Bạn chưa nhập đường dẫn ảnh!");
+            return;
+        }
+        if (isImageUrl(url)) {
+            showImage(url);
+            setTimeout(() => {
+                const $imgPreview = $('#avatar-img-preview');
+                if ($imgPreview.length && $imgPreview.is('img')) {
+                    $imgPreview.on('error', function () {
+                        showIcon();
+                        $errorMsg.text("Đường dẫn ảnh không tồn tại hoặc bị chặn!");
+                    });
+                    $imgPreview.on('load', function () {
+                        $errorMsg.text("");
+                    });
+                }
+            }, 30);
+        } else {
+            showIcon();
+            $errorMsg.text("Đường dẫn ảnh không đúng định dạng!");
+        }
+    }
+ 
+    $imgInput.on('input', loadImage);
+    $(document).ready(loadImage);
+</script>

@@ -1,0 +1,186 @@
+@model WebApplication2.ViewComponents.ChatUserViewModel
+ 
+@if (Model.AdminUser == null)
+{
+    <div class="alert alert-warning">Đăng nhập để sử dụng chức năng</div>
+}
+else
+{
+    <link rel="stylesheet" href="/css/chat.css" />
+    <div class="chat-containers">
+        <div class="chats-box-area">
+ 
+            <div class="chats-title">
+                Chat với @Model.AdminUser?.Fullname (@("#" + Model.AdminUser?.Username))
+                <button id="closeChatBtn" class="chat-close-btn">&times;</button>
+            </div>
+ 
+ 
+            <div id="chat-box" class="chats-messages">
+                @if (Model.Messages != null && Model.Messages.Count > 0)
+                {
+                    @foreach (var msg in Model.Messages)
+                    {
+                        <div class="chats-message-row @(msg.Senderid == Model.CurrentUserId ? "text-end" : "text-start")">
+                            <span class="chats-message-badge">
+                                @(msg.Sender?.Username ?? "You")
+                            </span>
+                            <span class="chats-message-content">@msg.Content</span>
+                            <span class="chats-message-time">@msg.Createdat?.ToString("HH:mm dd/MM")</span>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <span class="text-muted">Chưa có tin nhắn nào...</span>
+                }
+            </div>
+ 
+            <!-- Form gửi tin nhắn -->
+            <div class="chats-form">
+                <input type="hidden" id="receiverId" value="@Model.ReceiverId" />
+                <input type="text" id="messageInput" placeholder="Nhập tin nhắn..." />
+                <button type="button" id="sendBtn">Gửi</button>
+            </div>
+        </div>
+    </div>
+ 
+    <!-- SignalR - load đúng bản -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/7.0.5/signalr.min.js"></script>
+ 
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const userId = @Model.CurrentUserId;
+            const receiverId = @Model.ReceiverId;
+            const adminName = "@(Model.AdminUser?.Username ?? "Admin")";
+ 
+            const chatBox = document.getElementById("chat-box");
+            const messageInput = document.getElementById("messageInput");
+            const sendBtn = document.getElementById("sendBtn");
+ 
+            let lastMessageElement = null;
+ 
+            const connection = new signalR.HubConnectionBuilder()
+                .withUrl("/chatHub?userId=" + userId)
+                .withAutomaticReconnect()
+                .build();
+ 
+            // ✅ Nhận tin nhắn từ server
+            connection.on("ReceiveMessage", function (msg) {
+                if (
+                    (msg.senderId === receiverId && msg.receiverId === userId) ||
+                    (msg.senderId === userId && msg.receiverId === receiverId) ||
+                    (msg.senderid === receiverId && msg.receiverid === userId) ||
+                    (msg.senderid === userId && msg.receiverid === receiverId)
+                ) {
+                    // If last element is local and matches, update it instead of duplicating
+                    const lastChild = chatBox.lastElementChild;
+                    const incomingContent = msg.content || msg.Content;
+                    const incomingSender = msg.senderId || msg.Senderid;
+
+                    if (lastChild && lastChild.classList.contains('local') && incomingSender === userId) {
+                        const contentEl = lastChild.querySelector('.chats-message-content');
+                        if (contentEl && contentEl.innerText === incomingContent) {
+                            lastChild.classList.remove('local');
+                            const statusEl = lastChild.querySelector('.msg-status');
+                            if (statusEl) statusEl.innerText = '✔ (Đã gửi)';
+                            return;
+                        }
+                    }
+
+                    appendMessage(msg);
+
+                    // ✅ Nếu tin đến từ admin → đánh dấu là đã xem
+                    const isFromAdmin = (msg.senderId === receiverId) || (msg.senderid === receiverId);
+                    if (isFromAdmin) {
+                        connection.invoke("MarkAsRead", receiverId, userId)
+                            .catch(err => console.error("MarkAsRead error:", err));
+                    }
+                }
+            });
+
+            connection.on("MessagesMarkedAsRead", function (info) {
+                // Update last local sent message status to 'Đã xem' when server notifies
+                if (info && (info.receiverId === userId || info.senderId === userId || info.senderid === userId)) {
+                    document.querySelectorAll('.msg-status').forEach(el => {
+                        el.innerText = '✔✔ Đã xem';
+                        el.style.color = '#4CAF50';
+                    });
+                }
+            });
+
+
+            function appendMessage(msg, isLocal = false) {
+                const div = document.createElement("div");
+                const self = (msg.senderId === userId) || (msg.senderid === userId);
+                const who = self ? "Tôi" : adminName;
+
+                const timeValue = msg.createdAt || msg.createdat;
+                const time = timeValue ? new Date(timeValue) : new Date();
+                const hh = time.getHours().toString().padStart(2, '0');
+                const mm = time.getMinutes().toString().padStart(2, '0');
+
+                div.className = "chats-message-row " + (self ? "text-end" : "text-start");
+                if (isLocal && self) div.classList.add('local');
+
+                const status = self ? `<span class="msg-status text-muted">✔ Đã gửi</span>` : "";
+
+                div.innerHTML = `
+                <div class="msg-bubble">
+                    <span class="chats-message-badge">${who}</span>
+                    <span class="chats-message-content">${escapeHtml(msg.content)}</span>
+                    <div class="chats-message-meta">
+                        <span class="chats-message-time">${hh}:${mm}</span>
+                        ${status}
+                    </div>
+                </div>
+            `;
+
+                chatBox.appendChild(div);
+                chatBox.scrollTop = chatBox.scrollHeight;
+
+                if (self) {
+                    lastMessageElement = div.querySelector(".msg-status");
+                    if (isLocal && lastMessageElement) lastMessageElement.innerText = "✔ (Chưa xem)";
+                }
+            }
+ 
+            function escapeHtml(s) {
+                return (s || "").replace(/[&<>"']/g, c => (
+                    { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+                ));
+            }
+ 
+            // ✅ Gửi tin nhắn
+            sendBtn.addEventListener("click", function () {
+                const content = messageInput.value.trim();
+                if (content) {
+                    connection.invoke("SendMessage", userId, receiverId, content)
+                        .catch(err => console.error(err.toString()));
+                    messageInput.value = "";
+                }
+            });
+ 
+            // ✅ Enter để gửi
+            messageInput.addEventListener("keypress", function (e) {
+                if (e.key === "Enter") {
+                    sendBtn.click();
+                    e.preventDefault();
+                }
+            });
+ 
+            // ✅ Bắt đầu kết nối
+            connection.start()
+                .then(() => console.log("✅ Connected to ChatHub"))
+                .catch(err => console.error("Connection error:", err));
+        });
+ 
+        window.onload = function () {
+            var chatBox = document.getElementById('chat-box');
+            if (chatBox) {
+                chatBox.scrollTop = chatBox.scrollHeight;
+            }
+        };
+    </script>
+ 
+}

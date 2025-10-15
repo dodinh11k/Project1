@@ -1,0 +1,41 @@
+@model List<WebApplication2.Models.User>
+
+@if (Model != null && Model.Count > 0)
+{
+    foreach (var user in Model)
+    {
+        <tr>
+            <td>@user.Userid</td>
+            <td>@user.Username</td>
+            <td>@user.Fullname</td>
+            <td>@user.Email</td>
+            <td>@user.Role</td>
+            <td>@user.Createdat?.ToString("dd/MM/yyyy")</td>
+            <td style="text-align:center;">
+                @if (!string.IsNullOrEmpty(user.Avatar))
+                {
+                    <img src="@user.Avatar" alt="Avatar" style="width:70px;height:70px;object-fit:cover;border-radius:50%;border:1px solid #ddd;" />
+                }
+                else
+                {
+                    <span class="text-muted">Không có</span>
+                }
+            </td>
+            <td class="users-actions">
+                <a href="/Admin/Users/Edit/@user.Userid" class="btn btn-sm btn-outline-primary">
+                    <i class="bi bi-pencil"></i> Sửa
+                </a>
+                <a href="/Admin/Users/Delete/@user.Userid" onclick="return confirm('Bạn có chắc muốn xóa không?');" class="btn btn-outline-danger btn-sm">Xóa</a>
+            </td>
+        </tr>
+    }
+}
+else
+{
+    <tr>
+        <td colspan="8" class="text-center text-muted">Không có tài khoản nào.</td>
+    </tr>
+}
+
+
+

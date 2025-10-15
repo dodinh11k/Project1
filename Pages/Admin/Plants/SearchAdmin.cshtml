@@ -1,0 +1,193 @@
+@page
+@model WebApplication2.Pages.Admin.Plants.SearchAdminModel
+@{
+    ViewData["Title"] = "Tìm kiếm cây trồng";
+    Layout = "_AdminLayout";
+}
+ 
+<style>
+    /* Container */
+    .plants-container {
+        max-width: 1700px;
+        margin: 52px auto 20px 100px;
+        background: #fff;
+        border-radius: 24px;
+        box-shadow: 0 6px 28px rgba(123, 97, 255, 0.18);
+        padding: 40px 34px;
+        border: 1px solid #f1e9ff;
+    }
+ 
+    /* Title */
+    .plants-title {
+        text-align: center;
+        font-weight: 700;
+        color: #3f3d56;
+        margin-bottom: 32px;
+        font-size: 1.6rem;
+    }
+ 
+    /* Table wrapper */
+    .plants-table {
+        border-radius: 16px;
+        overflow: hidden;
+    }
+ 
+    .plants-table th {
+        background: #f8f6ff !important;
+        color: #5a3fd0;
+        font-weight: 600;
+        text-align: center;
+    }
+ 
+    .plants-table td {
+        vertical-align: middle !important;
+        background: #fff;
+    }
+ 
+    /* Action buttons */
+    .plants-actions .btn {
+        margin-right: 6px;
+        margin-bottom: 5px;
+        min-width: 80px;
+        border-radius: 10px;
+        transition: all 0.25s ease-in-out;
+    }
+ 
+    .btn-outline-primary {
+        border-color: #7b61ff;
+        color: #7b61ff;
+    }
+ 
+    .btn-outline-primary:hover {
+        background-color: #7b61ff;
+        color: #fff;
+    }
+ 
+    .btn-outline-danger {
+        border-color: #d46a6a;
+        color: #d46a6a;
+    }
+ 
+    .btn-outline-danger:hover {
+        background-color: #d46a6a;
+        color: #fff;
+    }
+ 
+    .btn-success {
+        background: #7b61ff;
+        border-color: #7b61ff;
+        color: #fff;
+        border-radius: 10px;
+    }
+ 
+    .btn-success:hover {
+        background: #5f47d6;
+        border-color: #5f47d6;
+    }
+ 
+    /* Search */
+    .search-form {
+        margin-bottom: 28px;
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+    }
+ 
+    .search-form input[type="text"] {
+        min-width: 320px;
+        border-radius: 10px;
+        border: 1px solid #e0d6ff;
+        padding: 10px 16px;
+        font-size: 1.07rem;
+        outline: none;
+        transition: border-color 0.15s, box-shadow 0.15s;
+    }
+ 
+    .search-form input[type="text"]:focus {
+        border-color: #7b61ff;
+        box-shadow: 0 0 0 3px rgba(123, 97, 255, 0.25);
+    }
+ 
+    .search-form button {
+        border-radius: 10px;
+        font-size: 1.07rem;
+        padding: 8px 22px;
+    }
+ 
+    /* Responsive */
+    @@media (max-width: 768px) {
+        .plants-container {
+            padding: 20px 12px;
+        }
+ 
+        .plants-table th,
+        .plants-table td {
+            font-size: 0.95rem;
+        }
+ 
+        .plants-title {
+            font-size: 1.25rem;
+        }
+    }
+</style>
+ 
+<div class="plants-container">
+    <h2 class="plants-title">Tìm kiếm cây trồng</h2>
+    <form method="get" class="search-form">
+        <input type="text" name="Query" value="@Model.Query" placeholder="Nhập tên cây hoặc tên khoa học..." />
+        <button type="submit" class="btn btn-success"><i class="bi bi-search"></i> Tìm kiếm</button>
+    </form>
+    <div class="table-responsive plants-table">
+        <table class="table table-bordered table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Tên cây</th>
+                    <th>Tên khoa học</th>
+                    <th>Ngày thêm</th>
+                    <th>Hình ảnh cây trồng</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.SearchResults != null && Model.SearchResults.Count > 0)
+                {
+                    foreach (var plant in Model.SearchResults)
+                    {
+                        <tr>
+                            <td>@plant.Plantid</td>
+                            <td>@plant.Name</td>
+                            <td>@plant.Scientificname</td>
+                            <td>@plant.Createdat?.ToString("dd/MM/yyyy")</td>
+                            <td style="text-align:center;">
+                                @if (!string.IsNullOrEmpty(plant.Imageurl))
+                                {
+                                    <img src="@plant.Imageurl" alt="Avatar"
+                                         style="width:150px;height:100px;object-fit:contain;margin:auto;background:#fff;border:1px solid #eee;" />
+                                }
+                            </td>
+                            <td class="plants-actions">
+                                <a href="/Admin/Plants/Edit/@plant.Plantid" class="btn btn-sm btn-outline-primary">
+                                    <i class="bi bi-pencil"></i> Sửa
+                                </a>
+                                <a href="/Admin/Plants/Delete/@plant.Plantid" class="btn btn-sm btn-outline-danger"
+                                   onclick="return confirm('Bạn có chắc muốn xóa cây này?');">
+                                    <i class="bi bi-trash"></i> Xóa
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="6" class="text-center text-muted">Không tìm thấy cây trồng nào phù hợp.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+ 

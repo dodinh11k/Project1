@@ -1,0 +1,253 @@
+/* --- Container tổng thể --- */
+ 
+/* Thông báo đẹp nằm ở bên phải màn hình */
+.alert-message-right {
+    position: fixed;
+    top: 80px;
+    /* Khoảng cách từ top */
+    right: 30px;
+    /* Khoảng cách từ right */
+    min-width: 300px;
+    max-width: 400px;
+    z-index: 1050;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+    border-radius: 8px;
+    font-size: 1rem;
+    animation: fadeInSlideRight 0.5s;
+}
+ 
+@keyframes fadeInSlideRight {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+ 
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+ 
+.add-edit-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    background: #fff;
+    border-radius: 24px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+    max-width: 1100px;
+    width: 100%;
+    margin: 50px auto;
+    padding: 48px 40px;
+}
+ 
+/* --- Cột ảnh --- */
+.add-edit-img-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-right: 1px solid #eee;
+    padding-right: 24px;
+    text-align: center;
+}
+ 
+.add-edit-img-box label {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 10px;
+    font-size: 15px;
+}
+ 
+.add-edit-img-box img {
+    width: 260px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 16px;
+    border: 1px solid #ddd;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    background: #f8f8f8;
+    margin-bottom: 8px;
+}
+ 
+#img-error-message {
+    color: #d32f2f;
+    font-size: 14px;
+    margin-top: 6px;
+    font-weight: 500;
+}
+ 
+/* --- Form chính --- */
+.add-edit-form-box {
+    padding-left: 24px;
+}
+ 
+.add-edit-form-title {
+    text-align: center;
+    font-size: 26px;
+    font-weight: 600;
+    margin-bottom: 28px;
+    color: #222;
+}
+ 
+/* --- Accordion gọn nhẹ --- */
+.accordion-button {
+    border-radius: 12px !important;
+    font-weight: 600;
+    font-size: 16px;
+    background: #f7f7f7;
+    color: #222;
+    transition: all 0.2s ease;
+}
+ 
+.accordion-button:not(.collapsed) {
+    background: #3f3f3f;
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(37, 117, 252, 0.3);
+}
+ 
+.accordion-button:not(.collapsed)::after {
+    filter: grayscale(1) brightness(5);
+}
+ 
+.accordion-item {
+    border: none;
+    margin-bottom: 14px;
+}
+ 
+.accordion-body {
+    background: #fafafa;
+    border-radius: 12px;
+    padding: 18px;
+}
+ 
+/* --- Input và Select --- */
+.form-label {
+    font-weight: 500;
+    margin-bottom: 6px;
+    color: #333;
+}
+ 
+.add-edit-container .form-control,
+.add-edit-container .form-select {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 24px;
+    border: 1px solid #ccc;
+    background: #fdfdfd;
+    font-size: 15px;
+    transition: all 0.2s ease;
+}
+ 
+.add-edit-container .form-control:focus,
+.add-edit-container .form-select:focus {
+    outline: none;
+    border-color: #2575fc;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(37, 117, 252, 0.15);
+}
+ 
+/* --- Nút thêm/sửa --- */
+.btn-success {
+    width: 100%;
+    padding: 12px;
+    border-radius: 24px;
+    font-weight: 600;
+    font-size: 16px;
+    background: #3f3f3f;
+    border: none;
+    color: #ffffff;
+    margin-top: 18px;
+    transition: background 0.25s ease;
+}
+ 
+.btn-success:hover {
+    background: #111;
+}
+ 
+/* --- Alert thông báo --- */
+.alert {
+    margin-top: 12px;
+    border-radius: 8px;
+    font-size: 15px;
+}
+ 
+ 
+.add-edit-container .form-select {
+    width: 100%;
+    border-radius: 24px;
+    border: 2px solid #ccc;
+    background: #fcfcfc;
+    font-size: 15px;
+    color: #222;
+    font-weight: 500;
+    padding: 12px 45px 12px 18px;
+    appearance: none;
+    box-shadow: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+}
+ 
+.add-edit-container .form-select:focus {
+    outline: none;
+    border-color: #2575fc;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(37, 117, 252, 0.15);
+}
+ 
+.add-edit-container .form-select option {
+    color: #222;
+    background: #fff;
+    font-size: 15px;
+    font-weight: 400;
+    padding: 8px 0;
+}
+ 
+/* Mũi tên svg */
+.select-arrow {
+    position: absolute;
+    right: 28px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    pointer-events: none;
+    transition: transform 0.3s cubic-bezier(.43, 1.07, .77, .54);
+}
+ 
+/* Nếu muốn xoay mũi tên khi select focus, có thể dùng focus-within */
+.col-md-6:focus-within .select-arrow {
+    transform: translateY(-50%) rotate(180deg);
+}
+ 
+.position-relative {
+    position: relative;
+}
+ 
+ 
+ 
+/* --- Responsive --- */
+@media (max-width: 900px) {
+    .add-edit-container {
+        grid-template-columns: 1fr;
+        padding: 24px 18px;
+    }
+ 
+    .add-edit-img-box {
+        border-right: none;
+        padding-right: 0;
+        margin-bottom: 22px;
+    }
+ 
+    .add-edit-img-box img {
+        width: 180px;
+        height: 180px;
+    }
+ 
+    .add-edit-form-box {
+        padding-left: 0;
+    }
+}
+ 
+ 
+ 
