@@ -71,6 +71,15 @@
            href="/Admin/Chat">
             <i class="bi bi-chat-dots"></i> Chat với người dùng
         </a>
+        <a class="nav-link @(Context.Request.Path.StartsWithSegments("/Admin/Notification") ? "active" : "")"
+           href="/Admin/Notification">
+            <i class="bi bi-envelope-open"></i> Thông báo
+        </a>
+        <form  method="post" asp-page="/Auth/Logout">
+            <button type="submit" class="nav-link">
+                <i class="bi bi-box-arrow-left"></i> Đăng Xuất
+            </button>
+        </form>
     </nav>
 </div>
  

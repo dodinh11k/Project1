@@ -6,13 +6,7 @@
 
 @{
     var reviewCount = Model.UserReviews?.Count ?? 0;
-    double avgRating = 0.0;
-    if (reviewCount > 0)
-    {
-        var reviewsSafe = Model.UserReviews ?? new List<WebApplication2.Models.Plantreview>();
-        var ratings = reviewsSafe.Where(r => r.Rating.HasValue).Select(r => r.Rating.Value).ToList();
-        if (ratings.Any()) avgRating = Math.Round(ratings.Average(), 1);
-    }
+    int totalPoints = Model.TotalPoints;
 
     string MaskUsername(string u)
     {
@@ -55,7 +49,7 @@
                 <div style="margin-top:18px; text-align:center;">
                     <div style="font-size:14px; color:#666;">Tổng đánh giá</div>
                     <div style="font-size:20px; font-weight:700;">@reviewCount</div>
-                    <div style="font-size:12px; color:#888; margin-top:6px;">Điểm trung bình: @((avgRating>0)? avgRating.ToString(): "-" )</div>
+                    <div style="font-size:12px; color:#888; margin-top:6px;">Tổng điểm: @totalPoints</div>
                 </div>
             </div>
 
@@ -107,11 +101,18 @@
 
                         <p class="review-comment">“@review.Comment”</p>
 
-                        <div class="review-footer">
+                        <div class="review-footer" style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
                             <small>
                                 <i class="bi bi-calendar3"></i>
                                 @(review.Createdat.HasValue ? review.Createdat.Value.ToString("dd/MM/yyyy HH:mm") : "Chưa có thời gian")
                             </small>
+                            <div>
+                                @{ var likes = Model.ReviewLikeCounts != null && Model.ReviewLikeCounts.ContainsKey(review.Reviewid) ? Model.ReviewLikeCounts[review.Reviewid] : 0; }
+                                <button type="button" class="btn btn-sm btn-outline-primary js-like-btn" data-review-id="@review.Reviewid">
+                                    <i class="bi bi-hand-thumbs-up"></i>
+                                    <span class="js-like-count">@likes</span>
+                                </button>
+                            </div>
                         </div>
                     </a>
                 }
@@ -127,3 +128,24 @@
         }
     </div>
 </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const buttons = document.querySelectorAll('.js-like-btn');
+    buttons.forEach(btn => {
+        btn.addEventListener('click', async function(e) {
+            e.preventDefault();
+            const reviewId = this.getAttribute('data-review-id');
+            try {
+                const res = await fetch(`/api/reviews/${reviewId}/like`, { method: 'POST', headers: { 'X-Requested-With': 'fetch' } });
+                if (!res.ok) return;
+                const data = await res.json();
+                const countEl = this.querySelector('.js-like-count');
+                if (countEl && typeof data.count === 'number') countEl.textContent = data.count;
+            } catch (err) {
+                console.error('Toggle like error', err);
+            }
+        });
+    });
+});
+</script>

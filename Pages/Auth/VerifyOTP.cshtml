@@ -11,14 +11,14 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        @* background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); *@
         padding: 20px;
     }
 
     .otp-verification-card {
         background: white;
         border-radius: 15px;
-        box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
         overflow: hidden;
         max-width: 500px;
         width: 100%;
@@ -27,9 +27,9 @@
     }
 
     .otp-verification-header {
-        background: linear-gradient(135deg, #4CAF50, #45a049);
-        color: white;
-        padding: 30px;
+        @* background: linear-gradient(135deg, #4CAF50, #45a049); *@
+        @* color: white; *@
+        padding-top: 40px;
         text-align: center;
     }
 
@@ -68,17 +68,17 @@
 
     .form-control:focus {
         outline: none;
-        border-color: #4CAF50;
+        border-color: #111;
         box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
     }
 
     .btn-verify {
         width: 100%;
-        background: linear-gradient(135deg, #4CAF50, #45a049);
+        background: #111;
         color: white;
         border: none;
         padding: 15px;
-        border-radius: 10px;
+        border-radius: 50px;
         font-size: 16px;
         font-weight: 600;
         cursor: pointer;
@@ -88,11 +88,11 @@
 
     .btn-verify:hover {
         transform: translateY(-2px);
-        box-shadow: 0 10px 20px rgba(76, 175, 80, 0.3);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
     }
 
     .btn-verify:disabled {
-        background: #ccc;
+        background: #111;
         cursor: not-allowed;
         transform: none;
         box-shadow: none;
@@ -104,14 +104,14 @@
     }
 
     .back-to-login a {
-        color: #4CAF50;
+        color: #000000;
         text-decoration: none;
         font-weight: 500;
         transition: color 0.3s ease;
     }
 
     .back-to-login a:hover {
-        color: #45a049;
+        color: #333333;
     }
 
     .alert {
@@ -144,7 +144,7 @@
         padding: 15px;
         border-radius: 8px;
         margin-bottom: 20px;
-        border-left: 4px solid #4CAF50;
+        border-left: 5px solid #1111;
     }
 
     .otp-info p {
@@ -166,7 +166,7 @@
     }
 
     .resend-link a {
-        color: #4CAF50;
+        color: #111;
         text-decoration: none;
         font-weight: 500;
     }
@@ -198,16 +198,16 @@
     }
 
     .otp-input:focus {
-        border-color: #4CAF50;
+        border-color: #111;
         background: white;
         box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
         transform: scale(1.05);
     }
 
     .otp-input.filled {
-        border-color: #4CAF50;
+        border-color: #111;
         background: #e8f5e8;
-        color: #2e7d32;
+        color: #111;
     }
 
     .otp-placeholder {
@@ -229,22 +229,22 @@
         font-weight: bold;
         letter-spacing: 8px;
         border: 3px solid #e1e5e9;
-        border-radius: 12px;
+        border-radius: 50px;
         background: #f8f9fa;
         transition: all 0.3s ease;
     }
 
     .otp-single-input:focus {
-        border-color: #4CAF50;
+        border-color: #1111;
         background: white;
         box-shadow: 0 0 0 4px rgba(76, 175, 80, 0.15);
         transform: scale(1.02);
     }
 
     .otp-single-input.filled {
-        border-color: #4CAF50;
-        background: #e8f5e8;
-        color: #2e7d32;
+        border-color: #1111;
+        @* background: #e8f5e8;
+        color: #1111; *@
         animation: pulse 0.3s ease-in-out;
     }
 
@@ -292,7 +292,7 @@
 <div class="otp-verification-wrapper">
     <div class="otp-verification-card">
         <div class="otp-verification-header">
-            <h2>🔐 Xác thực mã OTP</h2>
+            <h2><i class="bi bi-unlock2"></i> Xác thực mã OTP</h2>
             <p>Nhập mã 6 chữ số đã được gửi đến email của bạn</p>
         </div>
         
@@ -300,9 +300,8 @@
             @if (!Model.IsSuccess)
             {
                 <div class="otp-info">
-                    <p><strong>📧 Email:</strong> @Model.Email</p>
-                    <p><strong>⏰ Thời gian:</strong> Mã có hiệu lực trong 10 phút</p>
-                    <p><strong>💡 Mẹo:</strong> Bạn có thể copy/paste mã từ email</p>
+                    <p><strong> Email:</strong> @Model.Email</p>
+                    <p><strong> Thời gian:</strong> Mã có hiệu lực trong 10 phút</p>
                 </div>
 
                 <form method="post">
@@ -366,10 +365,10 @@
         // Change button text when ready
         if (this.value.length === 6) {
             submitBtn.innerHTML = '<i class="bi bi-shield-check"></i> Xác thực ngay';
-            submitBtn.style.background = 'linear-gradient(135deg, #2e7d32, #1b5e20)';
+            submitBtn.style.background = '';
         } else {
             submitBtn.innerHTML = '<i class="bi bi-shield-check"></i> Xác thực mã';
-            submitBtn.style.background = 'linear-gradient(135deg, #4CAF50, #45a049)';
+            submitBtn.style.background = '';
         }
     });
 

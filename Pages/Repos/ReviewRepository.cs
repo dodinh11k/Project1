@@ -39,5 +39,43 @@ namespace WebApplication2.Pages.Repos
                 .OrderByDescending(r => r.Createdat)
                 .ToListAsync();
         }
+
+        public async Task<Dictionary<int, int>> CountLikesByReviewIdsAsync(IEnumerable<int> reviewIds)
+        {
+            var set = reviewIds.ToHashSet();
+            return await _context.Reviewlikes
+                .Where(l => set.Contains(l.Reviewid))
+                .GroupBy(l => l.Reviewid)
+                .Select(g => new { ReviewId = g.Key, Cnt = g.Count() })
+                .ToDictionaryAsync(x => x.ReviewId, x => x.Cnt);
+        }
+
+        public async Task<int> CountLikesAsync(int reviewId)
+        {
+            return await _context.Reviewlikes.CountAsync(l => l.Reviewid == reviewId);
+        }
+
+        public async Task<bool> HasLikedAsync(int reviewId, int userId)
+        {
+            return await _context.Reviewlikes.AnyAsync(l => l.Reviewid == reviewId && l.Userid == userId);
+        }
+
+        public async Task<bool> ToggleLikeAsync(int reviewId, int userId)
+        {
+            var existed = await _context.Reviewlikes.FirstOrDefaultAsync(l => l.Reviewid == reviewId && l.Userid == userId);
+            if (existed != null)
+            {
+                _context.Reviewlikes.Remove(existed);
+                await _context.SaveChangesAsync();
+                return false; // unliked
+            }
+            _context.Reviewlikes.Add(new Reviewlike
+            {
+                Reviewid = reviewId,
+                Userid = userId,
+            });
+            await _context.SaveChangesAsync();
+            return true; // liked
+        }
     }
 }

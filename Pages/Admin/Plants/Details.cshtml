@@ -139,11 +139,20 @@
                     </div>
  
                     <p class="review-text">@review.Comment</p>
-                    <p class="review-date">
-                        @(review.Createdat.HasValue
-                            ? review.Createdat.Value.ToString("dd/MM/yyyy")
-                            : "")
-                    </p>
+                    <div style="display:flex; align-items:center; justify-content:space-between; gap:.6rem;">
+                        <p class="review-date">
+                            @(review.Createdat.HasValue
+                                ? review.Createdat.Value.ToString("dd/MM/yyyy")
+                                : "")
+                        </p>
+                        <div>
+                            @{ var likes = Model.ReviewLikeCounts != null && Model.ReviewLikeCounts.ContainsKey(review.Reviewid) ? Model.ReviewLikeCounts[review.Reviewid] : 0; }
+                            <button type="button" class="btn btn-sm btn-outline-primary js-like-btn" data-review-id="@review.Reviewid">
+                                <i class="bi bi-hand-thumbs-up"></i>
+                                <span class="js-like-count">@likes</span>
+                            </button>
+                        </div>
+                    </div>
                 </div>
             }
         }
@@ -745,3 +754,23 @@ list.style.display = "block";
         }
     }
 </style>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const buttons = document.querySelectorAll('.js-like-btn');
+    buttons.forEach(btn => {
+        btn.addEventListener('click', async function(e) {
+            e.preventDefault();
+            const reviewId = this.getAttribute('data-review-id');
+            try {
+                const res = await fetch(`/api/reviews/${reviewId}/like`, { method: 'POST', headers: { 'X-Requested-With': 'fetch' } });
+                if (!res.ok) return;
+                const data = await res.json();
+                const countEl = this.querySelector('.js-like-count');
+                if (countEl && typeof data.count === 'number') countEl.textContent = data.count;
+            } catch (err) {
+                console.error('Toggle like error', err);
+            }
+        });
+    });
+});
+</script>

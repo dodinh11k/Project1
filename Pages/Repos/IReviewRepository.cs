@@ -9,6 +9,10 @@ namespace WebApplication2.Pages.Repos
         Task<List<Plantreview>> GetRecentReviewsAsync(int count);
         Task<List<Plantreview>> GetAllAsync();
         Task<List<Plantreview>> GetReviewsByUserIdAsync(int userId);
+        Task<Dictionary<int, int>> CountLikesByReviewIdsAsync(IEnumerable<int> reviewIds);
+        Task<int> CountLikesAsync(int reviewId);
+        Task<bool> HasLikedAsync(int reviewId, int userId);
+        Task<bool> ToggleLikeAsync(int reviewId, int userId);
  
     }
 }

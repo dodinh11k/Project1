@@ -1,0 +1,95 @@
+@page
+@model WebApplication2.Pages.Admin.NotificationModel
+@{
+    ViewData["Title"] = "Thông báo";
+    Layout = "_AdminLayout";
+}
+
+<div class="container">
+    <h2 class="section-title">Thông báo realtime</h2>
+    <div id="notiEmpty" class="alert alert-info" role="alert" style="display:@(Model.Items.Any() ? "none" : "block")">Chưa có thông báo nào.</div>
+    <ul id="notiList" class="list-group" style="border-radius:12px;">
+        @foreach (var item in Model.Items)
+        {
+            <li class="list-group-item">@Html.Raw(item.HtmlContent)</li>
+        }
+    </ul>
+    <div class="text-muted" style="font-size:12px; margin-top:6px;">Tự động hiển thị mục mới lên đầu.</div>
+    <button id="btnClear" class="btn btn-sm btn-outline-secondary mt-2" type="button">Xóa tất cả (tạm thời)</button>
+    <small class="text-muted d-block">Làm mới chỉ trên trình duyệt; không xóa dữ liệu server.</small>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const list = document.getElementById('notiList');
+    const empty = document.getElementById('notiEmpty');
+
+    function setEmptyVisible() {
+        empty.style.display = list.children.length === 0 ? 'block' : 'none';
+    }
+
+    function push(html) {
+        const li = document.createElement('li');
+        li.className = 'list-group-item';
+        li.innerHTML = html;
+        list.prepend(li);
+        setEmptyVisible();
+    }
+
+    setEmptyVisible();
+
+    // Xóa tất cả (client only)
+    document.getElementById('btnClear')?.addEventListener('click', function() {
+        list.innerHTML = '';
+        setEmptyVisible();
+    });
+
+    try {
+        const userId = (document.cookie.match(/(?:^|; )UserId=([^;]+)/) || [])[1];
+        const connection = new signalR.HubConnectionBuilder()
+            .withUrl('/notificationHub' + (userId ? ('?userId=' + userId) : ''))
+            .withAutomaticReconnect()
+            .build();
+
+        connection.on('ReceiveMessage', (msg) => {
+            push(`<i class="bi bi-chat-dots"></i> Tin nhắn từ <b>${msg.senderName || ('User ' + msg.senderId)}</b>: ${msg.content}`);
+        });
+
+        connection.on('ReviewCreated', (rev) => {
+            push(`<i class=\"bi bi-star\"></i> Đánh giá mới: <b>${(rev.rating || 0)}⭐</b> - ${rev.comment || ''}`);
+        });
+
+        connection.start().catch(console.error);
+    } catch (e) {
+        console.error('SignalR connect error', e);
+    }
+});
+</script>
+<style>
+    .section-title {
+        font-weight: 600;
+        color: #5a3fd0;
+        margin: 28px 0 16px;
+        font-size: 1.2rem;
+    }
+    #notiList {
+        border: 1px solid #ece9ff;
+        box-shadow: 0 6px 16px rgba(108,99,255,0.08);
+        border-radius: 12px;
+        overflow: hidden;
+    }
+    #notiList .list-group-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 0.98rem;
+        padding: 12px 14px;
+        border: none;
+        border-bottom: 1px solid #f3f3ff;
+    }
+    #notiList .list-group-item:last-child { border-bottom: none; }
+    #notiList i.bi { color: #6c63ff; margin-right: 4px; }
+    #notiEmpty { border-radius: 12px; }
+    #btnClear { border-radius: 10px; }
+</style>
+

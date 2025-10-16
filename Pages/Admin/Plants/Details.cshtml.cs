@@ -8,6 +8,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using System;
 using Microsoft.AspNetCore.Authorization;
+using System.Collections.ObjectModel;
  
 namespace WebApplication2.Pages.Admin.Plants
 {
@@ -24,6 +25,7 @@ namespace WebApplication2.Pages.Admin.Plants
         [BindProperty]
         public Plantreview NewReview { get; set; }
         public Plant Plant { get; set; }
+        public Dictionary<int, int> ReviewLikeCounts { get; set; } = new Dictionary<int, int>();
         [TempData]
         public string Message { get; set; }  // Biến TempData để truyền thông báo
  
@@ -70,6 +72,17 @@ namespace WebApplication2.Pages.Admin.Plants
             if (Plant == null)
             {
                 return NotFound();
+            }
+
+            // Đếm like theo từng review
+            if (Plant.Plantreviews != null && Plant.Plantreviews.Any())
+            {
+                var reviewIds = Plant.Plantreviews.Select(r => r.Reviewid).ToList();
+                ReviewLikeCounts = await _context.Reviewlikes
+                    .Where(l => reviewIds.Contains(l.Reviewid))
+                    .GroupBy(l => l.Reviewid)
+                    .Select(g => new { ReviewId = g.Key, Count = g.Count() })
+                    .ToDictionaryAsync(x => x.ReviewId, x => x.Count);
             }
  
             RelatedPlants = await _context.Plants
@@ -122,6 +135,23 @@ namespace WebApplication2.Pages.Admin.Plants
             var avgDouble = ratings.Any() ? ratings.Average(r => r.Rating) : 0.0;
             plant.Avgrating = Math.Round((decimal)avgDouble, 2);
             await _context.SaveChangesAsync();
+
+            // Broadcast review created qua NotificationHub
+            try
+            {
+                var hub = HttpContext.RequestServices
+                    .GetService(typeof(Microsoft.AspNetCore.SignalR.IHubContext<WebApplication2.Hubs.NotificationHub>))
+                    as Microsoft.AspNetCore.SignalR.IHubContext<WebApplication2.Hubs.NotificationHub>;
+                if (hub != null)
+                {
+                    await hub.Clients.All.SendCoreAsync(
+                        "ReviewCreated",
+                        new object[] { new { plantId = id, rating = review.Rating, comment = review.Comment, userId = review.Userid } }
+                    );
+                }
+            }
+            catch { }
+
             TempData["Message"] = "Đánh giá thành công";
             return RedirectToPage(new { id });
         }

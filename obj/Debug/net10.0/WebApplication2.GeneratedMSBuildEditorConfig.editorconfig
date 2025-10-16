@@ -11,185 +11,189 @@ build_property.EnforceExtendedAnalyzerRules =
 build_property._SupportedPlatformList = Linux,macOS,Windows
 build_property.RootNamespace = WebApplication2
 build_property.RootNamespace = WebApplication2
-build_property.ProjectDir = C:\Users\ADMIN\Downloads\Project2\WebApplication2\WebApplication2\
+build_property.ProjectDir = c:\Users\ADMIN\Downloads\Project2\WebApplication2\WebApplication2\
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = 
 build_property.RazorLangVersion = 9.0
 build_property.SupportLocalizedComponentNames = 
 build_property.GenerateRazorMetadataSourceChecksumAttributes = 
-build_property.MSBuildProjectDirectory = C:\Users\ADMIN\Downloads\Project2\WebApplication2\WebApplication2
+build_property.MSBuildProjectDirectory = c:\Users\ADMIN\Downloads\Project2\WebApplication2\WebApplication2
 build_property._RazorSourceGeneratorDebug = 
 build_property.EffectiveAnalysisLevelStyle = 10.0
 build_property.EnableCodeStyleSeverity = 
 
-[C:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Admin/Chat.cshtml]
+[c:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Admin/Chat.cshtml]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cQ2hhdC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Admin/Dashboard.cshtml]
+[c:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Admin/Dashboard.cshtml]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cRGFzaGJvYXJkLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Admin/ExportPdf.cshtml]
+[c:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Admin/ExportPdf.cshtml]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cRXhwb3J0UGRmLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Admin/Plants/Add.cshtml]
+[c:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Admin/Notification.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cTm90aWZpY2F0aW9uLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[c:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Admin/Plants/Add.cshtml]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cUGxhbnRzXEFkZC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Admin/Plants/Delete.cshtml]
+[c:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Admin/Plants/Delete.cshtml]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cUGxhbnRzXERlbGV0ZS5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Admin/Plants/Details.cshtml]
+[c:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Admin/Plants/Details.cshtml]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cUGxhbnRzXERldGFpbHMuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Admin/Plants/Edit.cshtml]
+[c:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Admin/Plants/Edit.cshtml]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cUGxhbnRzXEVkaXQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Admin/Plants/Plants.cshtml]
+[c:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Admin/Plants/Plants.cshtml]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cUGxhbnRzXFBsYW50cy5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Admin/Plants/SearchAdmin.cshtml]
+[c:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Admin/Plants/SearchAdmin.cshtml]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cUGxhbnRzXFNlYXJjaEFkbWluLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Admin/Plants/_PlantsTable.cshtml]
+[c:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Admin/Plants/_PlantsTable.cshtml]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cUGxhbnRzXF9QbGFudHNUYWJsZS5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Admin/Statistics/Categories.cshtml]
+[c:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Admin/Statistics/Categories.cshtml]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cU3RhdGlzdGljc1xDYXRlZ29yaWVzLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Admin/Statistics/Plants.cshtml]
+[c:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Admin/Statistics/Plants.cshtml]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cU3RhdGlzdGljc1xQbGFudHMuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Admin/Statistics/Regions.cshtml]
+[c:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Admin/Statistics/Regions.cshtml]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cU3RhdGlzdGljc1xSZWdpb25zLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Admin/Statistics/Users.cshtml]
+[c:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Admin/Statistics/Users.cshtml]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cU3RhdGlzdGljc1xVc2Vycy5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Admin/Users/Add.cshtml]
+[c:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Admin/Users/Add.cshtml]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cVXNlcnNcQWRkLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Admin/Users/Delete.cshtml]
+[c:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Admin/Users/Delete.cshtml]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cVXNlcnNcRGVsZXRlLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Admin/Users/Details.cshtml]
+[c:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Admin/Users/Details.cshtml]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cVXNlcnNcRGV0YWlscy5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Admin/Users/Edit.cshtml]
+[c:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Admin/Users/Edit.cshtml]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cVXNlcnNcRWRpdC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Admin/Users/UserDetail.cshtml]
+[c:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Admin/Users/UserDetail.cshtml]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cVXNlcnNcVXNlckRldGFpbC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Admin/Users/Users.cshtml]
+[c:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Admin/Users/Users.cshtml]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cVXNlcnNcVXNlcnMuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Admin/Users/_UsersTable.cshtml]
+[c:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Admin/Users/_UsersTable.cshtml]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cVXNlcnNcX1VzZXJzVGFibGUuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Admin/_AdminSidebar.cshtml]
+[c:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Admin/_AdminSidebar.cshtml]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cX0FkbWluU2lkZWJhci5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Auth/ChatUser.cshtml]
+[c:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Auth/ChatUser.cshtml]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQXV0aFxDaGF0VXNlci5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Auth/EditProfile.cshtml]
+[c:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Auth/EditProfile.cshtml]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQXV0aFxFZGl0UHJvZmlsZS5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Auth/ForgotPassword.cshtml]
+[c:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Auth/ForgotPassword.cshtml]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQXV0aFxGb3Jnb3RQYXNzd29yZC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Auth/Login.cshtml]
+[c:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Auth/Login.cshtml]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQXV0aFxMb2dpbi5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Auth/Logout.cshtml]
+[c:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Auth/Logout.cshtml]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQXV0aFxMb2dvdXQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Auth/Register.cshtml]
+[c:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Auth/Register.cshtml]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQXV0aFxSZWdpc3Rlci5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Auth/ResetPassword.cshtml]
+[c:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Auth/ResetPassword.cshtml]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQXV0aFxSZXNldFBhc3N3b3JkLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Auth/Search.cshtml]
+[c:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Auth/Search.cshtml]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQXV0aFxTZWFyY2guY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Auth/VerifyOTP.cshtml]
+[c:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Auth/VerifyOTP.cshtml]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQXV0aFxWZXJpZnlPVFAuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Error.cshtml]
+[c:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Error.cshtml]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRXJyb3IuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Index.cshtml]
+[c:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcSW5kZXguY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/PlantList.cshtml]
+[c:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/PlantList.cshtml]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUGxhbnRMaXN0LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Privacy.cshtml]
+[c:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Privacy.cshtml]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUHJpdmFjeS5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Shared/_AdminLayout.cshtml]
+[c:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Shared/_AdminLayout.cshtml]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2hhcmVkXF9BZG1pbkxheW91dC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Shared/_Footer.cshtml]
+[c:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Shared/_Footer.cshtml]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2hhcmVkXF9Gb290ZXIuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Shared/_Header.cshtml]
+[c:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Shared/_Header.cshtml]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2hhcmVkXF9IZWFkZXIuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Shared/_ValidationScriptsPartial.cshtml]
+[c:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Shared/_ValidationScriptsPartial.cshtml]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/_ViewImports.cshtml]
+[c:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/_ViewImports.cshtml]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/_ViewStart.cshtml]
+[c:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/_ViewStart.cshtml]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcX1ZpZXdTdGFydC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Views/Shared/Components/ChatUser/Default.cshtml]
+[c:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Views/Shared/Components/ChatUser/Default.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXENvbXBvbmVudHNcQ2hhdFVzZXJcRGVmYXVsdC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Shared/_Layout.cshtml]
+[c:/Users/ADMIN/Downloads/Project2/WebApplication2/WebApplication2/Pages/Shared/_Layout.cshtml]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2hhcmVkXF9MYXlvdXQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = b-274z30g9x2

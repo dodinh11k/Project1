@@ -38,6 +38,8 @@ public partial class AppDbContext : DbContext
 
     public virtual DbSet<User> Users { get; set; }
 
+    public virtual DbSet<Reviewlike> Reviewlikes { get; set; }
+
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
 #warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
         => optionsBuilder.UseNpgsql("Host=localhost;Database=FindTreeV6;Username=postgres;Password=123");
@@ -282,6 +284,21 @@ public partial class AppDbContext : DbContext
                 .HasForeignKey(d => d.Userid)
                 .OnDelete(DeleteBehavior.Cascade)
                 .HasConstraintName("plantreviews_userid_fkey");
+        });
+
+        modelBuilder.Entity<Reviewlike>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("reviewlikes_pkey");
+
+            entity.ToTable("reviewlike");
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.Reviewid).HasColumnName("reviewid");
+            entity.Property(e => e.Userid).HasColumnName("userid");
+            entity.Property(e => e.Createdat)
+                .HasDefaultValueSql("CURRENT_TIMESTAMP")
+                .HasColumnType("timestamp without time zone")
+                .HasColumnName("createdat");
         });
 
         modelBuilder.Entity<Region>(entity =>

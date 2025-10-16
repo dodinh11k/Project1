@@ -73,7 +73,21 @@ app.UseAuthorization();
  
 app.MapRazorPages();
 app.MapHub<ChatHub>("/chatHub");
+app.MapHub<WebApplication2.Hubs.NotificationHub>("/notificationHub");
  
-// Tự động dừng ứng dụng sau 10 giây (chỉ dùng cho mục đích test)
+// API toggle like review
+app.MapPost("/api/reviews/{reviewId:int}/like", async (int reviewId, HttpContext http, IReviewService reviewService) =>
+{
+    var userIdStr = http.User?.FindFirst("UserId")?.Value;
+    if (string.IsNullOrEmpty(userIdStr) || !int.TryParse(userIdStr, out var userId))
+    {
+        return Results.Unauthorized();
+    }
+    var liked = await reviewService.ToggleLikeAsync(reviewId, userId);
+    var count = await reviewService.CountLikesAsync(reviewId);
+    return Results.Ok(new { liked, count });
+}).RequireAuthorization();
+
+
 
 app.Run();

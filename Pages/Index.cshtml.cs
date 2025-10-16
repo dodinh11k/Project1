@@ -18,7 +18,7 @@ namespace WebApplication2.Pages
         // 2️⃣ Danh sách cây có nhiều lượt đánh giá nhất
         public List<Plant> MostReviewedPlants { get; set; } = new();
  
-        // 3️⃣ Danh sách người đánh giá nhiều nhất
+        // 3️⃣ Danh sách người dùng tích cực nhất (Tổng điểm)
         public List<UserReviewStats> TopReviewers { get; set; } = new();
  
         // 4️⃣ Cây nổi bật nhất (điểm trung bình cao nhất)
@@ -48,36 +48,52 @@ namespace WebApplication2.Pages
                 .Take(4)
                 .ToList();
  
-            // 3️⃣ Lấy danh sách người dùng nhiều review nhất (TopReviewers)
-            TopReviewers = _context.Plantreviews
-    .Where(r => r.Userid != null && r.User != null)
-    .GroupBy(r => new { r.Userid, r.User.Username, r.User.Avatar, r.User.Fullname })
-    .Select(g => new UserReviewStats
-    {
-        UserId = g.Key.Userid,
-        Username = g.Key.Username,
-        FullName = g.Key.Fullname,
- 
-        TotalReviews = g.Count(),
-        Avatar = g.Key.Avatar,
-        AvgRating = g.Average(r => r.Rating ?? 0)
-    })
-    .OrderByDescending(x => x.TotalReviews)
-    .ThenByDescending(x => x.AvgRating)
-    .Take(3)
-    .AsEnumerable() // chuyển sang client
-    .Select(x => new UserReviewStats
-    {
-        UserId = x.UserId,
-        Username = x.Username,
-        TotalReviews = x.TotalReviews,
-        Avatar = x.Avatar,
-        FullName = x.FullName,
- 
-        AvgRating = Math.Round(x.AvgRating, 1)
- 
-    })
-    .ToList();
+            // 3️⃣ Người dùng tích cực nhất: Tổng điểm = 10*reviews + tổng like
+            var reviewBase = _context.Plantreviews.Where(r => r.Userid != null && r.User != null);
+            var likeBase = _context.Reviewlikes.AsQueryable();
+
+            var reviewerQuery = reviewBase
+                .GroupBy(r => new { r.Userid, r.User.Username, r.User.Avatar, r.User.Fullname })
+                .Select(g => new
+                {
+                    g.Key.Userid,
+                    g.Key.Username,
+                    g.Key.Fullname,
+                    g.Key.Avatar,
+                    TotalReviews = g.Count(),
+                    AvgRating = g.Average(r => r.Rating ?? 0)
+                });
+
+            // Tính tổng like theo User bằng cách join like -> review rồi group theo Userid
+            var likeCountsByUser = (from l in likeBase
+                                    join r in reviewBase on l.Reviewid equals r.Reviewid
+                                    group l by r.Userid into g
+                                    select new { UserId = g.Key, TotalLikes = g.Count() });
+
+            var activeUsers = reviewerQuery
+                .GroupJoin(likeCountsByUser,
+                    u => u.Userid,
+                    l => l.UserId,
+                    (u, likes) => new { u, likes = likes.FirstOrDefault() })
+                .Select(x => new UserReviewStats
+                {
+                    UserId = x.u.Userid,
+                    Username = x.u.Username,
+                    FullName = x.u.Fullname,
+                    Avatar = x.u.Avatar,
+                    TotalReviews = x.u.TotalReviews,
+                    AvgRating = x.u.AvgRating,
+                    TotalLikes = x.likes != null ? x.likes.TotalLikes : 0,
+                    TotalPoints = (x.u.TotalReviews * 10) + (x.likes != null ? x.likes.TotalLikes : 0)
+                })
+                .OrderByDescending(x => x.TotalPoints)
+                .ThenByDescending(x => x.TotalReviews)
+                .Take(3)
+                .AsEnumerable()
+                .Select(x => { x.AvgRating = Math.Round(x.AvgRating, 1); return x; })
+                .ToList();
+
+            TopReviewers = activeUsers;
         }
     }
  
@@ -91,6 +107,9 @@ namespace WebApplication2.Pages
         public string? Avatar { get; set; }
  
         public string FullName { get; set; } = "";
+
+        public int TotalLikes { get; set; }
+        public int TotalPoints { get; set; }
  
  
  

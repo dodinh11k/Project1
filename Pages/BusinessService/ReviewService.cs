@@ -23,5 +23,24 @@ namespace WebApplication2.Pages.BusinessService
             return await _reviewRepository.GetReviewsByUserIdAsync(userId);
         }
  
+        public async Task<Dictionary<int, int>> CountLikesByReviewIdsAsync(IEnumerable<int> reviewIds)
+        {
+            return await _reviewRepository.CountLikesByReviewIdsAsync(reviewIds);
+        }
+
+        public async Task<int> CountLikesAsync(int reviewId)
+        {
+            return await _reviewRepository.CountLikesAsync(reviewId);
+        }
+
+        public async Task<bool> HasLikedAsync(int reviewId, int userId)
+        {
+            return await _reviewRepository.HasLikedAsync(reviewId, userId);
+        }
+
+        public async Task<bool> ToggleLikeAsync(int reviewId, int userId)
+        {
+            return await _reviewRepository.ToggleLikeAsync(reviewId, userId);
+        }
     }
 }
